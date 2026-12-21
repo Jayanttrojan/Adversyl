@@ -259,13 +259,116 @@ h2{font-size:clamp(35px,3.55vw,58px);letter-spacing:-.055em;line-height:1.12;fon
   .journey p{font-size:14px}
 }
 
-details{border-bottom:1px solid var(--hair);padding:21px 0}
-details:first-child{padding-top:0}
-summary{display:flex;gap:24px;align-items:center;justify-content:space-between;list-style:none;font-size:18px;font-weight:700;letter-spacing:-.02em}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font-weight:500;color:var(--teal);font-size:25px;line-height:1}
-details[open] summary:after{content:"−"}
-details p{font-size:15px}
+/* Topic-based FAQ */
+#faq{
+  --faq-pad:clamp(22px,2vw,58px);
+  --faq-radius:clamp(15px,1.24vw,30px);
+  background:linear-gradient(130deg,#edf4f6,#f5f8fa 72%);
+  padding-block:clamp(72px,5.4vw,152px);
+  border-top:1px solid #dae5e8;
+}
+#faq .wrap{width:min(86%,max(1260px,72vw),2460px);container-type:inline-size}
+.faq-head,.faq-topics,.faq-topics button,.faq-layout,.faq-help{display:flex;align-items:center}
+.faq-head{justify-content:space-between;gap:30px;align-items:flex-end;margin-bottom:clamp(34px,3vw,85px)}
+#faq .eyebrow{font-size:clamp(12px,.8vw,24px)}
+#faq-title{font-weight:740;letter-spacing:-.046em;line-height:1.15;font-size:clamp(34px,3.8cqi,94px);margin-top:.3em}
+.faq-topics{flex:none;gap:4px;padding:.34em;border:1px solid #d3e0e5;background:#fff;border-radius:.8em;font-size:clamp(14px,1vw,28px);box-shadow:0 3px 10px #102d3a05}
+.faq-topics button{font-weight:700;line-height:1.25;min-height:44px;padding:.95em 1.1em;border-radius:.54em;gap:.62em;color:#3d5767;transition:color .18s,background-color .18s}
+.faq-topics button[aria-selected=false]:hover{color:var(--teal);background:#eef8f7}
+.faq-topics [aria-selected=true]{background:#102c3c;color:white}
+.faq-topics [aria-selected=true] .icon{color:var(--mint)}
+.faq-layout{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(0,1fr);gap:clamp(22px,2.4vw,70px);align-items:stretch}
+.faq-content,.faq-help{border-radius:var(--faq-radius)}
+.faq-content{display:flex;flex-direction:column;justify-content:center;gap:24px;background:white;padding:0 var(--faq-pad);border:1px solid #d5e2e6;box-shadow:0 6px 30px #1d4b6105}
+.faq-panel{display:flex;flex-direction:column;flex:1}
+.faq-panel h3{padding-block:20px 6px}
+.faq-head:has(.faq-topics:not([hidden]))+.faq-layout .faq-panel h3{display:none}
+.faq-panel details{flex:1;display:flex;flex-direction:column;justify-content:center}
+.faq-panel details+details{border-top:1px solid #dfe8ec}
+.faq-panel summary{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:1.1em;
+  list-style:none;min-height:3.95em;padding:1.08em 0;line-height:1.42;letter-spacing:-.022em;
+  font-size:clamp(18px,1.35vw,37px);font-weight:710;color:#102b3b;
+  transition:color .18s;
+}
+.faq-panel summary::-webkit-details-marker{display:none}
+.faq-panel summary:focus-visible{border-radius:6px;outline-offset:0}
+.faq-panel summary:after{
+  content:"";flex:none;width:1.65em;height:1.65em;border-radius:50%;
+  background:linear-gradient(currentColor,currentColor) center / 43% 1.7px no-repeat,
+    linear-gradient(currentColor,currentColor) center / 1.7px 43% no-repeat,#edf3f6;
+  color:#315062;transition:background-color .2s,color .2s;
+}
+.faq-panel details[open] summary,.faq-panel summary:hover{color:#006d63}
+.faq-panel summary:hover:after{color:#006d63;background-color:#d9f5ef}
+.faq-panel details[open] summary:after{color:#fff;background:linear-gradient(currentColor,currentColor) center / 43% 1.7px no-repeat,#08766d}
+.faq-panel p{
+  font-size:clamp(16px,1.12vw,31px);margin:-.42em 0 1.55em;
+  line-height:1.73;color:#425968;max-width:min(94%,73ch);text-wrap:pretty
+}
+.faq-panel p a{font-weight:750;color:#006b60;text-underline-offset:.17em;text-decoration:underline}
+.faq-help{
+  position:relative;isolation:isolate;flex-direction:column;justify-content:center;text-align:center;overflow:hidden;
+  padding:clamp(12px,1.25vw,32px) 0 clamp(27px,2.4vw,65px);
+  background:radial-gradient(ellipse at 44% 10%,#123f4c,transparent 62%),linear-gradient(150deg,#0c2435,#081726 75%);
+  color:var(--ice)
+}
+.faq-art{width:100%;max-height:clamp(155px,14.5vw,400px);pointer-events:none;display:block}
+.faq-invite{padding-inline:clamp(22px,2.1vw,58px)}
+.faq-invite h3{font-size:clamp(23px,1.94vw,55px);letter-spacing:-.035em;font-weight:720;line-height:1.23;margin:.28em 0 .48em}
+.faq-invite p{color:#c3d5df;line-height:1.65;max-width:34ch;font-size:clamp(16px,1.13vw,32px);margin:0 auto 1.45em;text-wrap:pretty}
+.faq-invite .btn{font-size:clamp(15px,1.08vw,29px);min-height:3.2em;padding:.9em 1.42em;gap:.8em;border-radius:.51em}
+.faq-invite .btn .icon{height:1.17em;width:1.17em}
+@media(min-width:2100px){
+  .faq-panel summary:after{background-size:43% .087em,.087em 43%}
+  .faq-panel details[open] summary:after{background-size:43% .087em}
+}
+@media(max-width:1180px){
+  #faq .wrap{width:90%}
+  .faq-topics button{padding-inline:.88em}
+  .faq-layout{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+}
+@media(max-width:1030px){
+  .faq-head{align-items:start;flex-direction:column;gap:22px}
+  #faq-title{font-size:clamp(33px,4vw,40px)}
+  .faq-layout{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+  .faq-topics{font-size:14px}
+  .faq-panel summary{font-size:17px;gap:.6em}
+  .faq-panel p{font-size:15.5px;max-width:none}
+}
+@media(max-width:880px){
+  #faq .wrap{width:89%}
+  #faq{padding-block:55px}
+  .faq-layout{grid-template-columns:minmax(0,1fr)}
+  .faq-head{margin-bottom:21px}
+  .faq-help{flex-direction:row;text-align:left;justify-content:flex-start;padding:26px 0}
+  .faq-invite{padding:0 23px 0 0}
+  .faq-art{width:35%;max-height:175px;flex:none}
+  .faq-invite p{margin:0 0 17px;max-width:none;font-size:15px}
+  .faq-invite h3{margin-top:0}
+}
+@media(max-width:600px){
+  #faq{--faq-pad:18px;padding-block:48px}
+  #faq-title{font-size:clamp(30px,7.9vw,39px);max-width:16ch;text-wrap:balance}
+  #faq .eyebrow{font-size:11px}
+  .faq-topics{width:100%;gap:2px;font-size:clamp(12px,3.36vw,14px)}
+  .faq-topics button{flex:auto;justify-content:center;min-height:44px;padding:9px 4px}
+  .faq-topics .icon{display:none}
+  .faq-panel summary{font-size:16px;min-height:4.1em;padding-block:1em}
+  .faq-panel summary:after{width:1.55em;height:1.55em}
+  .faq-panel p{font-size:15px;margin:0 0 1.3em;line-height:1.62}
+  .faq-help{display:block;text-align:center;padding:8px 0 25px}
+  .faq-invite{padding-inline:24px}
+  .faq-art{width:100%;max-height:132px}
+  .faq-invite p{margin-inline:auto;max-width:34ch}
+  .faq-invite .btn{font-size:14px}
+}
+@media(forced-colors:active){
+  .faq-topics button[aria-selected=true]{outline:2px solid Highlight}
+  .faq-panel summary:after{content:"+";text-align:center}
+  .faq-panel details[open] summary:after{content:"−"}
+}
+
 #contact{background:radial-gradient(ellipse at 20% 15%,#0a2933,transparent 52%)}
 .email{display:inline-block;color:var(--mint);margin-top:23px;text-decoration:underline;text-underline-offset:6px}
 form{display:grid;gap:20px;min-width:0}
@@ -454,7 +557,7 @@ dialog .note{margin-top:14px;font-size:13px}
 .focus-issue strong{display:block;font-size:17px;letter-spacing:-.02em;margin-top:3px}
 .read-report{display:inline-flex;align-items:center;gap:10px;color:var(--teal);font-size:15px;font-weight:750;margin-top:14px;min-height:34px}
 .read-report:hover{text-decoration:underline;text-underline-offset:4px}
-#faq{border-top:1px solid var(--hair)}
+
 @media(max-width:980px){
  .hero-text h1{font-size:5.8vw}
  .practices{gap:16px}
@@ -1269,18 +1372,154 @@ dialog .note{margin-top:14px;font-size:13px}
     </div>
   </section>
 
-  <section class="light block" id="faq">
-    <div class="wrap two-col">
-      <div><div class="eyebrow">FAQ</div><h2>Common questions</h2></div>
-      <div>
-        <details open><summary>Should I start with VAPT or GRC?</summary><p>Choose VAPT to check a system before launch or verify a technical fix. Choose GRC to review policies, assess business risks or prepare for an audit. If a customer is asking for both test results and control evidence, we can scope them together.</p></details>
-        <details><summary>Can you help with ISO 27001 and SOC 2?</summary><p>We can review your current controls, identify gaps and organize evidence for an external review. An independent certification body handles ISO 27001 certification. A qualified CPA firm performs the SOC 2 examination and issues the report.</p></details>
-        <details><summary>What will our team receive?</summary><p>A technical assessment includes verified findings, severity ratings and recommended fixes. A GRC engagement can include a risk register, a control gap assessment, policy updates or an evidence checklist, depending on the scope.</p></details>
-        <details><summary>Can you test production systems?</summary><p>We agree on test windows, rate limits and an emergency contact before testing. If an activity risks interrupting users, we discuss a safer environment with you first.</p></details>
-        <details><summary>Is retesting included with VAPT?</summary><p>Yes. We schedule a retest within 14 days after you implement the fixes and share an updated status for each finding.</p></details>
+  <section class="light" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="faq-head">
+        <div>
+          <div class="eyebrow">Client guide</div>
+          <h2 id="faq-title">Frequently asked questions</h2>
+        </div>
+        <div class="faq-topics" role="tablist" aria-label="Question topics" hidden>
+          <button role="tab" id="topic-general" aria-controls="faq-general" aria-selected="true">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>General
+          </button>
+          <button role="tab" id="topic-testing" aria-controls="faq-testing" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#target"/></svg> Security testing</button>
+          <button role="tab" id="topic-grc" aria-controls="faq-grc" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#govern"/></svg> GRC advisory</button>
+        </div>
+      </div>
+      <div class="faq-layout">
+        <div class="faq-content">
+          <div class="faq-panel" role="tabpanel" aria-labelledby="topic-general" id="faq-general">
+            <h3>General</h3>
+            <details name="general-answers" open>
+              <summary>Should we start with security testing or GRC?</summary>
+              <p>Security testing finds weaknesses in applications, networks and cloud systems. Governance, risk and compliance (GRC) advisory helps you review controls and prepare for audits. We can combine both in one engagement.</p>
+            </details>
+            <details name="general-answers">
+              <summary>What do you need to prepare a proposal?</summary>
+              <p>Share your goal, the systems or business processes involved and any deadlines. A high-level description is enough for the first conversation. Please keep credentials and sensitive records out of the enquiry form.</p>
+            </details>
+            <details name="general-answers">
+              <summary>How long does an assessment take?</summary>
+              <p>Timing depends on the number of systems, the controls under review and the availability of your team. We agree on a schedule for the assessment, reporting and follow-up before work begins.</p>
+            </details>
+            <details name="general-answers">
+              <summary>What determines the cost?</summary>
+              <p>For testing, we consider the number of applications, user roles and environments. For GRC, we consider the business units, frameworks and controls in scope. We use these details to prepare a proposal for your review.</p>
+            </details>
+            <details name="general-answers">
+              <summary>What will our team receive?</summary>
+              <p>Security testing includes verified findings, severity ratings and recommended fixes. GRC deliverables can include a risk register, a control gap assessment and an evidence checklist. <a href="#reports">Compare sample reports</a></p>
+            </details>
+          </div>
+          <div class="faq-panel" role="tabpanel" aria-labelledby="topic-testing" id="faq-testing">
+            <h3>Security testing</h3>
+            <details name="testing-answers" open>
+              <summary>What does VAPT cover?</summary>
+              <p>Vulnerability assessment and penetration testing (VAPT) helps you find weaknesses and understand their impact. We can assess web and mobile apps, APIs, networks and cloud environments. We agree on the systems and testing limits with you in advance.</p>
+            </details>
+            <details name="testing-answers">
+              <summary>Can you test a live production system?</summary>
+              <p>Yes, with written authorization and agreed safeguards. We set testing windows, rate limits and an emergency contact with your team. For tests that could interrupt users, we discuss a separate test environment first.</p>
+            </details>
+            <details name="testing-answers">
+              <summary>How do you verify findings?</summary>
+              <p>Our testers review potential issues manually and document the evidence for each confirmed finding. Your team can see which systems are affected and why the issue matters.</p>
+            </details>
+            <details name="testing-answers">
+              <summary>How do we decide which issues to fix first?</summary>
+              <p>We consider technical severity alongside business impact, including the sensitivity of affected data and the importance of the service. The report explains our recommended priorities. <a href="#reports" data-faq-report="vapt">See a testing example</a></p>
+            </details>
+            <details name="testing-answers">
+              <summary>Is retesting included?</summary>
+              <p>Yes. We schedule a retest within 14 days after you implement the fixes. We then document which issues are resolved and which still need attention.</p>
+            </details>
+          </div>
+          <div class="faq-panel" role="tabpanel" aria-labelledby="topic-grc" id="faq-grc">
+            <h3>GRC advisory</h3>
+            <details name="grc-answers" open>
+              <summary>Can you help us prepare for ISO 27001 or SOC 2?</summary>
+              <p>Yes. We review your existing controls, identify gaps and help organize evidence for the external review. Your team receives a prioritized action plan with owners and next steps.</p>
+            </details>
+            <details name="grc-answers">
+              <summary>Who issues the certification or audit report?</summary>
+              <p>An independent certification body issues ISO 27001 certification. A qualified CPA firm performs the SOC 2 examination and issues the report. Adversyl helps your team prepare for these reviews.</p>
+            </details>
+            <details name="grc-answers">
+              <summary>Which documents should we have ready?</summary>
+              <p>Start with your security policies, risk register, list of systems and any previous audit findings. Once we confirm the scope, we’ll identify which records are needed for each control.</p>
+            </details>
+            <details name="grc-answers">
+              <summary>Can you review third-party risk?</summary>
+              <p>Yes. We help you classify vendors by risk, review supplier evidence and track overdue assessments. <a href="#reports" data-faq-report="grc">See a vendor risk example</a></p>
+            </details>
+            <details name="grc-answers">
+              <summary>What happens after a gap assessment?</summary>
+              <p>We help you prioritize gaps and assign an owner and target date to each action. During follow-up, we check the updated evidence and document any remaining risks.</p>
+            </details>
+          </div>
+        </div>
+        <aside class="faq-help" aria-labelledby="faq-help-title">
+          <svg class="faq-art" aria-hidden="true" viewBox="0 0 400 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="msg-surface" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#81fff3"/><stop offset=".3" stop-color="#32d1c4"/><stop offset=".72" stop-color="#14868d"/><stop offset="1" stop-color="#166477"/>
+    </linearGradient>
+    <linearGradient id="msg-edge" x2="0" y2="1">
+      <stop stop-color="#98ffec"/><stop offset=".12" stop-color="#1f9c9f"/><stop offset=".71" stop-color="#102e44"/><stop offset="1" stop-color="#117784"/>
+    </linearGradient>
+    <linearGradient id="msg-rear" x2=".87" y2="1">
+      <stop stop-color="#327995"/><stop offset=".5" stop-color="#1d4d64"/><stop offset=".5" stop-color="#193f56"/><stop offset="1" stop-color="#102637"/>
+    </linearGradient>
+    <linearGradient id="msg-rim" x2=".8" y2="1">
+      <stop stop-color="#f4ffff"/><stop offset=".48" stop-color="#abfff5"/><stop offset="1" stop-color="#42d9cc"/>
+    </linearGradient>
+    <radialGradient id="msg-mist"><stop stop-color="#20c4c4" stop-opacity=".35"/><stop offset="1" stop-color="#158bba" stop-opacity="0"/></radialGradient>
+    <path id="msg-shape" d="M-45-39H45Q62-39 62-22V20Q62 37 45 37H3L-24 55Q-29 58-29 52V37H-45Q-62 37-62 20V-22Q-62-39-45-39Z"/>
+    <pattern id="msg-grid" width="72" height="36" patternUnits="userSpaceOnUse"><path d="M0 18 36 0 72 18 36 36Z" stroke="#65ddd3" stroke-width=".65"/></pattern>
+    <radialGradient id="msg-fade"><stop stop-color="white"/><stop offset=".6" stop-color="white" stop-opacity=".85"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="msg-mask"><ellipse cx="200" cy="129" rx="252" ry="82" fill="url(#msg-fade)"/></mask>
+  </defs>
+  <ellipse cx="201" cy="109" rx="177" ry="105" fill="url(#msg-mist)"/>
+  <g mask="url(#msg-mask)">
+    <path fill="url(#msg-grid)" opacity=".39" d="M0 30H400V205H0Z"/>
+    <g stroke="#53c8cc" stroke-width="1.2" opacity=".68">
+      <path d="M-16 137 54 102 159 154 201 133 262 164 341 124 410 159M-10 100 70 140 108 121 165 92M205 163 307 112 336 126M275 95 308 78 364 106 410 83"/>
+      <g fill="#72ffed" stroke="#287d89" stroke-width="1.7">
+        <circle cx="54" cy="102" r="3.3"/><circle cx="108" cy="121" r="3.3"/><circle cx="341" cy="124" r="3.3"/><circle cx="308" cy="78" r="3.3"/><circle cx="262" cy="164" r="3.3"/>
+      </g>
+    </g>
+  </g>
+  <g opacity=".68" stroke="#9df9eb" stroke-width="1.25"><path d="M97 60h8m-4-4v8M301 48h7m-3.5-3.5v7M322 153h7m-3.5-3.5v7M78 158h6m-3-3v6"/></g>
+  <g transform="translate(237 85) skewY(12) scale(-.92 1)">
+    <use href="#msg-shape" x="-9" y="-5" fill="#143042" stroke="#439aab" stroke-width="1.6"/>
+    <use href="#msg-shape" x="-5" y="-2.5" fill="url(#msg-edge)"/>
+    <use href="#msg-shape" fill="url(#msg-rear)" stroke="#88e7ec" stroke-width="1.8"/>
+    <use href="#msg-shape" transform="scale(.94 .91)" stroke="#9dd9ef" opacity=".3"/>
+    <path d="M-40-14h73m-73 14h62m-62 14h50" stroke="#99e6e9" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(166 106) skewY(-13) scale(.95 1)">
+    <use href="#msg-shape" x="10" y="6" fill="#084253" stroke="#21b9b0" stroke-width="1.5"/>
+    <use href="#msg-shape" x="6" y="4" fill="url(#msg-edge)" stroke="#368c8d"/>
+    <use href="#msg-shape" x="3" y="2" fill="url(#msg-edge)"/>
+    <use href="#msg-shape" fill="url(#msg-surface)" stroke="url(#msg-rim)" stroke-width="2"/>
+    <use href="#msg-shape" transform="scale(.93 .89)" fill="none" stroke="#cfffef" stroke-width="1" opacity=".6"/>
+    <path d="M-56 22V-22Q-56-34-44-34H29L-49 30Q-56 29-56 22Z" fill="#e0fffc" opacity=".13"/>
+    <g fill="#075769" opacity=".53"><circle cx="-23" cy="1" r="7.8"/><circle cx="2" cy="1" r="7.8"/><circle cx="27" cy="1" r="7.8"/></g>
+    <g fill="#f0fffc"><circle cx="-25" cy="-1" r="7.5"/><circle cy="-1" r="7.5"/><circle cx="25" cy="-1" r="7.5"/></g>
+  </g>
+</svg>
+
+          <div class="faq-invite">
+            <h3 id="faq-help-title">Need help deciding?</h3>
+            <p>Tell us about your project or audit deadline. We’ll help you choose the right service.</p>
+            <a class="btn" href="#contact">Talk to our team <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
+
   <section class="block" id="contact">
     <div class="wrap two-col">
       <div><div class="eyebrow">Get in touch</div><h2>Talk to a cybersecurity expert</h2>
@@ -1685,6 +1924,33 @@ function registerPractice(key,label,services){
 }
 registerPractice('vapt','Risk & Resilience Services',testing);
 registerPractice('grc','Governance, Risk & Compliance',advisory);
+// Each topic retains the visitor’s open question while they compare services.
+const faqTabs=[...document.querySelectorAll('.faq-topics [role=tab]')];
+function chooseFaqTab(tab){
+  for(const button of faqTabs){
+    const active=button===tab;
+    button.setAttribute('aria-selected',String(active));
+    button.tabIndex=active?0:-1;
+    document.getElementById(button.getAttribute('aria-controls')).hidden=!active;
+  }
+}
+faqTabs.forEach((button,index)=>{
+  button.onclick=()=>chooseFaqTab(button);
+  button.addEventListener('keydown',event=>{
+    const last=faqTabs.length-1;
+    const target={ArrowLeft:index===0?last:index-1,ArrowRight:index===last?0:index+1,Home:0,End:last}[event.key];
+    if(typeof target!=='number')return;
+    event.preventDefault();
+    chooseFaqTab(faqTabs[target]);
+    faqTabs[target].focus();
+  });
+});
+chooseFaqTab(faqTabs[0]);
+$('.faq-topics').hidden=false;
+document.querySelectorAll('[data-faq-report]').forEach(link=>link.addEventListener('click',event=>{
+  if(!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey)selectProcess(link.dataset.faqReport);
+}));
+
 const form=$('#request'),feedback=$('#feedback'),manual=$('#manual');
 function clearFeedback(){manual.hidden=true;feedback.textContent='Review and send your request in your email app.'}
 form.oninput=clearFeedback;
