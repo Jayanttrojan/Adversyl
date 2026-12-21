@@ -118,8 +118,8 @@ button{background:none;border:none;padding:0}
 .wrap{width:min(86%,1260px);margin:auto}
 .icon{width:1.25em;height:1.25em;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none;vertical-align:middle}
 .flex,.btn,.brand,.nav,.header-in,.drop-link,.eyebrow,.feature,.split,.request-actions{display:flex;align-items:center}
-.btn{display:inline-flex;justify-content:center;gap:11px;font-weight:750;font-size:15px;line-height:1.2;min-height:54px;padding:14px 22px;border-radius:8px;background:var(--mint);color:#06201f;transition:background .2s,transform .2s,border-color .2s}
-.btn:hover{background:#9ef7e6;transform:translateY(-2px)}
+.btn{display:inline-flex;justify-content:center;gap:11px;font-weight:750;font-size:15px;line-height:1.2;min-height:54px;padding:14px 22px;border-radius:8px;background:var(--mint);color:#06201f;transition:background .2s,box-shadow .2s,border-color .2s}
+.btn:hover{background:#9ef7e6;box-shadow:0 3px 15px #0d988a26}
 .btn.line{background:#ffffff03;border:1px solid #49606f;color:#f6fbff}
 .btn.line:hover{background:#102a37;border-color:#8aeedb}
 .btn .icon{width:19px;height:19px;stroke-width:2}
@@ -300,11 +300,26 @@ dialog .btn:hover{background:var(--teal)}
 dt{font-weight:750;font-size:14px}
 dd+dt{margin-top:10px}
 dialog .note{margin-top:14px;font-size:13px}
-#halo{position:fixed;z-index:1000;width:32px;height:32px;border:1px solid #35dacb;border-radius:50%;pointer-events:none;left:-16px;top:-16px;opacity:0;transition:opacity .18s,scale .2s;mix-blend-mode:difference}
-@media(min-width:981px) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- body.track #halo{opacity:.8}
- body:has(a:hover,button:hover,summary:hover) #halo{scale:1.35}
- body:has(dialog[open]) #halo{display:none}
+/* The native dot keeps the click point precise even between animation frames.
+   Only the inner ring scales, so hovering never scales the pointer position. */
+#halo{display:none;pointer-events:none;position:fixed;left:-15px;top:-15px;width:30px;height:30px;z-index:1000}
+@media screen and (any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  body.track{
+    --ad-dot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='4.5' fill='%23062632' stroke='%23ffffff' stroke-opacity='.85'/%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%2368ecd6'/%3E%3C/svg%3E") 8 8;
+    cursor:var(--ad-dot),auto;
+  }
+  body.track :is(a[href],button,summary){cursor:var(--ad-dot),pointer}
+  body.track dialog,body.track dialog::backdrop{cursor:var(--ad-dot),auto}
+  body.track :is(input,textarea,[contenteditable]){cursor:text}
+  body.track select{cursor:pointer}
+  body.track #halo{display:block;will-change:transform}
+  body.track:has(:is(input,textarea,select,option,[contenteditable]):hover) #halo{display:none}
+  #halo::before{
+    content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #26bfae;
+    box-shadow:0 0 0 1px #04223638;transition:transform .14s ease-out,background-color .14s;
+  }
+  body.track:has(:is(a[href],button,summary):hover) #halo::before{transform:scale(1.32);background:#48dcc30f}
+  body.track:active #halo::before,body.track:has(:is(a[href],button,summary):active) #halo::before{transform:scale(.76)}
 }
 @media(min-width:811px){
  .stack{mask-image:linear-gradient(90deg,transparent 5%,#000 25%)}
@@ -1394,10 +1409,15 @@ function launch(dialog) {
   if(nav.classList.contains('open'))mobile.focus();
   else if(!catalog.hidden)trigger.focus();
   toggleMenu(false);
+  // Keep the ring in the same browser layer as the open dialog.
+  dialog.append(halo);
   dialog.showModal();
   dialog.scrollTop=0;
 }
 document.querySelectorAll('dialog').forEach(dialog=>{
+  dialog.addEventListener('close',()=>{
+    if(halo.parentNode===dialog && !dialog.open)document.body.append(halo);
+  });
   dialog.querySelector('.close').onclick=()=>dialog.close();
   dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 });
@@ -1688,21 +1708,30 @@ $('#copy').onclick=async()=>{
     area.value=requestText();area.focus();area.select();
   }
 };
-if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
-  const halo=$('#halo');
-  let x=0,y=0,tx=0,ty=0,frame;
-  function follow(){
-    x+=(tx-x)*.24;y+=(ty-y)*.24;
-    halo.style.transform='translate('+x+'px,'+y+'px)';
-    frame=Math.abs(tx-x)+Math.abs(ty-y)>.3 ? requestAnimationFrame(follow):0;
-  }
-  document.addEventListener('mousemove',e=>{
-    tx=e.clientX;ty=e.clientY;
-    if(!document.body.classList.contains('track')){x=tx;y=ty;document.body.classList.add('track')}
-    if(!frame)frame=requestAnimationFrame(follow);
-  },{passive:true});
-  document.documentElement.onmouseleave=()=>document.body.classList.remove('track');
+// Use the operating system pointer until an actual mouse moves in the page.
+const halo = document.getElementById('halo');
+const mouseMode = matchMedia('(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none)');
+function resetPointer(){
+  document.body.classList.remove('track');
 }
+function positionPointer(event){
+  if(event.pointerType!=='mouse' || !mouseMode.matches){
+    resetPointer();
+    return;
+  }
+  halo.style.transform='translate3d('+event.clientX+'px,'+event.clientY+'px,0)';
+  if(!document.body.classList.contains('track'))document.body.classList.add('track');
+}
+for(const type of ['pointermove','pointerdown']){
+  document.addEventListener(type,positionPointer,{passive:true,capture:true});
+}
+document.documentElement.addEventListener('pointerleave',resetPointer);
+document.addEventListener('pointercancel',resetPointer);
+document.addEventListener('visibilitychange',resetPointer);
+document.addEventListener('keydown',resetPointer);
+window.addEventListener('blur',resetPointer);
+window.addEventListener('pagehide',resetPointer);
+mouseMode.addEventListener('change',resetPointer);
 </script>
 </body>
 </html>
