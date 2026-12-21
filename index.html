@@ -1741,9 +1741,9 @@
       <label class="form-label" for="scopeNotes">Scope &amp; Notes</label>
       <textarea class="form-textarea form-input" id="scopeNotes" placeholder="Describe your environment, number of targets, compliance requirements, timeline..."></textarea>
     </div>
-    <button type="submit" class="submit-btn" id="submitBtn">Send Secure Request →</button>
+    <button type="submit" class="submit-btn" id="submitBtn">Prepare Email →</button>
     <div id="form-success" role="status" style="display:none; font-family:var(--mono); font-size:0.75rem; color:var(--accent3); letter-spacing:2px; text-align:center; padding:1rem;">
-      ✓ REQUEST RECEIVED — WE'LL RESPOND WITHIN 24 HOURS
+      Review and send your draft in your email app, or email info@adversyl.com directly.
     </div>
   </form>
 </section>
@@ -2057,7 +2057,6 @@
 
   /* ---------- Contact form ---------- */
   const form = document.getElementById('contactForm');
-  const submitBtn = document.getElementById('submitBtn');
   const successMsg = document.getElementById('form-success');
   const serviceDropdown = document.getElementById('serviceDropdown');
   const emailInput = document.querySelector('input[type="email"]');
@@ -2122,17 +2121,12 @@
     emailInput.style.borderColor = '';
     emailInput.style.boxShadow = '';
 
-    submitBtn.disabled = true;
-    submitBtn.classList.add('loading');
-    submitBtn.textContent = 'Sending...';
-
-    setTimeout(() => {
-      submitBtn.classList.remove('loading');
-      submitBtn.textContent = 'Send Secure Request →';
-      successMsg.style.display = 'block';
-      form.querySelectorAll('input, select, textarea, button').forEach(el => el.disabled = true);
-      successMsg.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
-    }, 900);
+    const field = id => document.getElementById(id).value.trim();
+    const select = document.getElementById('serviceDropdown');
+    const subject = 'Assessment request – ' + select.selectedOptions[0].textContent;
+    const body = [field('fullName'), field('company'), email, '', field('scopeNotes')].join('\n');
+    location.href = 'mailto:info@adversyl.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    successMsg.style.display = 'block';
   });
 
   // Clear error on input
