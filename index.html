@@ -1236,6 +1236,18 @@
     .cred-list { justify-content: center; }
   }
   @media (max-width: 365px) { .section-title { font-size: 7vw; } }
+  #risk-resilience, #vapt { scroll-margin-top: 7rem; }
+  #risk-title { font-size: clamp(1.55rem, 4vw, 4rem); line-height: 1.1; }
+  #vapt { font: 700 clamp(1.3rem, 2vw, 2rem) var(--display); margin-bottom: 1.6rem; }
+  .risk-summary { max-width: 32rem; color: var(--text-soft); font-size: 1.1rem; line-height: 1.65; margin: 1.4rem 0; }
+  .risk-jump, .nav-links .risk-link { color: var(--accent); font: 500 1rem var(--body); text-transform: none; letter-spacing: normal; text-decoration: none; }
+  .risk-jump:hover, .risk-link:hover { text-decoration: underline; }
+  .dropdown-trigger { background: none; border: 0; }
+  .dropdown-menu { max-height: 75vh; overflow-y: auto; }
+  .nav-links .risk-link { display: block; padding: 1.2rem 1rem .75rem; }
+  .dropdown-menu .section-tag { margin: 0 1rem .6rem; }
+  .dropdown-item { width:100%; border:0; background:transparent; text-align:left; }
+  #serviceDropdown optgroup { background: var(--bg); color: var(--text); }
 </style>
 </head>
 <body>
@@ -1253,34 +1265,36 @@
   <a href="#" class="nav-logo" aria-label="Adversyl home"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#050a0f"/><rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="#00e5ff" stroke-opacity=".35" stroke-width="2"/><path d="M32 11 L51 53 H42.5 L38.5 44 H25.5 L21.5 53 H13 Z M29 37 H35 L32 29.5 Z" fill="#00e5ff" fill-rule="evenodd"/><rect x="45" y="46" width="7" height="7" fill="#ff2d5b"/></svg><b>ADVE<span>RSYL</span></b></a>
   <ul class="nav-links">
     <li class="services-dropdown">
-      <div class="dropdown-trigger" id="servicesDropdownTrigger">
+      <button type="button" class="dropdown-trigger" id="servicesDropdownTrigger" aria-controls="servicesDropdownMenu" aria-expanded="false">
         Services <span class="dropdown-arrow">▼</span>
-      </div>
+      </button>
       <div class="dropdown-menu" id="servicesDropdownMenu">
-        <div class="dropdown-item" onclick="scrollToServices('web')">
-          <div class="dropdown-item-icon">🌐</div>
-          <div class="dropdown-item-title">Web Application VAPT</div>
-        </div>
-        <div class="dropdown-item" onclick="scrollToServices('network')">
-          <div class="dropdown-item-icon">🔗</div>
-          <div class="dropdown-item-title">Network Penetration Testing</div>
-        </div>
-        <div class="dropdown-item" onclick="scrollToServices('mobile')">
-          <div class="dropdown-item-icon">📱</div>
-          <div class="dropdown-item-title">Mobile Application VAPT</div>
-        </div>
-        <div class="dropdown-item" onclick="scrollToServices('cloud')">
-          <div class="dropdown-item-icon">☁️</div>
-          <div class="dropdown-item-title">Cloud Security Assessment</div>
-        </div>
-        <div class="dropdown-item" onclick="scrollToServices('api')">
-          <div class="dropdown-item-icon">🔌</div>
-          <div class="dropdown-item-title">API Security Testing</div>
-        </div>
-        <div class="dropdown-item" onclick="scrollToServices('social')">
-          <div class="dropdown-item-icon">🎯</div>
-          <div class="dropdown-item-title">Social Engineering & Phishing</div>
-        </div>
+        <a class="risk-link" href="#risk-resilience">Risk &amp; Resilience Services</a>
+        <div class="section-tag">VAPT services</div>
+        <button type="button" class="dropdown-item" data-service="web">
+          <span class="dropdown-item-icon">🌐</span>
+          <span class="dropdown-item-title">Web Application VAPT</span>
+        </button>
+        <button type="button" class="dropdown-item" data-service="network">
+          <span class="dropdown-item-icon">🔗</span>
+          <span class="dropdown-item-title">Network Penetration Testing</span>
+        </button>
+        <button type="button" class="dropdown-item" data-service="mobile">
+          <span class="dropdown-item-icon">📱</span>
+          <span class="dropdown-item-title">Mobile Application VAPT</span>
+        </button>
+        <button type="button" class="dropdown-item" data-service="cloud">
+          <span class="dropdown-item-icon">☁️</span>
+          <span class="dropdown-item-title">Cloud Security Assessment</span>
+        </button>
+        <button type="button" class="dropdown-item" data-service="api">
+          <span class="dropdown-item-icon">🔌</span>
+          <span class="dropdown-item-title">API Security Testing</span>
+        </button>
+        <button type="button" class="dropdown-item" data-service="social">
+          <span class="dropdown-item-icon">🎯</span>
+          <span class="dropdown-item-title">Social Engineering & Phishing</span>
+        </button>
       </div>
     </li>
     <li><a href="#methodology">Methodology</a></li>
@@ -1373,15 +1387,18 @@
 </div>
 
 <!-- SERVICES -->
-<section id="services">
+<section id="services" aria-label="Our Services">
+  <div id="risk-resilience" role="region" aria-labelledby="risk-title">
   <div class="services-intro fade-up">
     <div class="section-header">
       <div class="section-tag">Our Services</div>
-      <h2 class="section-title">Testing Every Layer<br><em>Of Your Attack Surface</em></h2>
+      <h2 class="section-title" id="risk-title">Risk &amp; Resilience <em>Services</em></h2>
+      <p class="risk-summary">Our vulnerability assessment and penetration testing (VAPT) services help you identify security gaps, prioritize fixes and verify that they work.</p>
+      <a class="risk-jump" href="#vapt">Explore all six VAPT services ↓</a>
     </div>
     <div class="services-copy-panel">
       <div class="services-copy-head">
-        <div class="panel-label">Engagement Dossier</div>
+        <div class="panel-label">VAPT engagement</div>
         <div class="panel-status">Exploitable findings only</div>
       </div>
       <p class="services-desc">Manual testing across reconnaissance, initial access, lateral movement, and persistence. Every finding is walkthrough-documented with PoC, affected assets, CVSS 3.1 scoring, and owner-ready remediation. No false positives.</p>
@@ -1420,10 +1437,11 @@
     </div>
   </div>
 
+  <h3 id="vapt">VAPT services</h3>
   <div class="services-grid">
 
     <!-- 1. Web App VAPT -->
-    <div class="service-card fade-up" data-category="app" data-accent="cyan">
+    <div class="service-card fade-up" id="service-web" tabindex="-1" data-category="app" data-accent="cyan">
       <div class="service-num">01 / 06</div>
       <div class="service-icon">
         <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1447,7 +1465,7 @@
     </div>
 
     <!-- 2. Network VAPT -->
-    <div class="service-card fade-up" style="transition-delay:0.1s" data-category="infra" data-accent="danger">
+    <div class="service-card fade-up" id="service-network" tabindex="-1" style="transition-delay:0.1s" data-category="infra" data-accent="danger">
       <div class="service-num">02 / 06</div>
       <div class="service-icon">
         <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1471,7 +1489,7 @@
     </div>
 
     <!-- 3. Mobile App VAPT -->
-    <div class="service-card fade-up" style="transition-delay:0.2s" data-category="app" data-accent="green">
+    <div class="service-card fade-up" id="service-mobile" tabindex="-1" style="transition-delay:0.2s" data-category="app" data-accent="green">
       <div class="service-num">03 / 06</div>
       <div class="service-icon">
         <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1493,7 +1511,7 @@
     </div>
 
     <!-- 4. Cloud Security -->
-    <div class="service-card fade-up" style="transition-delay:0.1s" data-category="infra" data-accent="amber">
+    <div class="service-card fade-up" id="service-cloud" tabindex="-1" style="transition-delay:0.1s" data-category="infra" data-accent="amber">
       <div class="service-num">04 / 06</div>
       <div class="service-icon">
         <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1513,7 +1531,7 @@
     </div>
 
     <!-- 5. Social Engineering -->
-    <div class="service-card fade-up" style="transition-delay:0.2s" data-category="human" data-accent="violet">
+    <div class="service-card fade-up" id="service-social" tabindex="-1" style="transition-delay:0.2s" data-category="human" data-accent="violet">
       <div class="service-num">05 / 06</div>
       <div class="service-icon">
         <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1534,7 +1552,7 @@
     </div>
 
     <!-- 6. API Security -->
-    <div class="service-card fade-up" style="transition-delay:0.3s" data-category="app" data-accent="cyan">
+    <div class="service-card fade-up" id="service-api" tabindex="-1" style="transition-delay:0.3s" data-category="app" data-accent="cyan">
       <div class="service-num">06 / 06</div>
       <div class="service-icon">
         <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1555,6 +1573,7 @@
       <a class="service-learn" href="#contact">Request Service</a>
     </div>
 
+  </div>
   </div>
 </section>
 
@@ -1731,12 +1750,14 @@
         <div class="select-wrapper">
           <select class="form-select form-input" id="serviceDropdown" required>
             <option value="">Select a service...</option>
+            <optgroup label="Risk &amp; Resilience Services — VAPT">
             <option value="web">Web Application VAPT</option>
             <option value="network">Network Penetration Testing</option>
             <option value="mobile">Mobile Application VAPT</option>
             <option value="cloud">Cloud Security Assessment</option>
             <option value="social">Social Engineering &amp; Phishing</option>
             <option value="api">API Security Testing</option>
+            </optgroup>
           </select>
         </div>
       </div>
@@ -2029,33 +2050,33 @@
   const dropdown = document.getElementById('servicesDropdownMenu');
   const trigger = document.getElementById('servicesDropdownTrigger');
 
-  trigger.addEventListener('click', () => {
-    dropdown.classList.toggle('active');
-    trigger.classList.toggle('active');
+  function setServicesOpen(open) {
+    dropdown.classList.toggle('active', open);
+    trigger.classList.toggle('active', open);
+    trigger.setAttribute('aria-expanded', String(open));
+  }
+  trigger.addEventListener('click', () => setServicesOpen(!dropdown.classList.contains('active')));
+  document.addEventListener('click', e => {
+    if (!trigger.contains(e.target)) setServicesOpen(false);
   });
-
-  document.addEventListener('click', (e) => {
-    if (!trigger.contains(e.target) && !dropdown.contains(e.target)) {
-      dropdown.classList.remove('active');
-      trigger.classList.remove('active');
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && dropdown.classList.contains('active')) {
+      setServicesOpen(false);
+      trigger.focus();
     }
   });
-
-  /* Dropdown items jump to the matching card; "Request Service" preselects the form */
-  const serviceOrder = ['web', 'network', 'mobile', 'cloud', 'social', 'api'];
-  window.scrollToServices = (service) => {
-    dropdown.classList.remove('active');
-    trigger.classList.remove('active');
-    const card = document.querySelectorAll('.service-card')[Math.max(0, serviceOrder.indexOf(service))];
-    if (!card) return;
-    card.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
-    card.classList.add('flash');
-    setTimeout(() => card.classList.remove('flash'), 1600);
-  };
-  document.querySelectorAll('.service-card .service-learn').forEach((link, i) => {
+  dropdown.querySelectorAll('[data-service]').forEach(item => {
+    item.addEventListener('click', () => {
+      const card = document.getElementById('service-' + item.dataset.service);
+      card.focus({preventScroll:true});
+      card.scrollIntoView({behavior: prefersReducedMotion ? 'auto' : 'smooth', block:'center'});
+      card.classList.add('flash');
+      setTimeout(() => card.classList.remove('flash'), 1600);
+    });
+  });
+  document.querySelectorAll('.service-card .service-learn').forEach(link => {
     link.addEventListener('click', () => {
-      const select = document.getElementById('serviceDropdown');
-      if (select && serviceOrder[i]) select.value = serviceOrder[i];
+      document.getElementById('serviceDropdown').value = link.closest('.service-card').id.slice(8);
     });
   });
 
