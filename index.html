@@ -174,14 +174,91 @@ h2{font-size:clamp(35px,3.55vw,58px);letter-spacing:-.055em;line-height:1.12;fon
 
 .two-col{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:10%;align-items:start}
 .two-col p{color:var(--muted);margin-top:20px;line-height:1.75}
-#approach{background:linear-gradient(105deg,#0a2430,#071421 67%)}
-#approach .btn{margin-top:30px}
-.steps{list-style:none;padding:0;counter-reset:step}
-.steps li{display:flex;gap:20px;counter-increment:step}
-.steps li+li{border-top:1px solid var(--line);padding-top:23px;margin-top:23px}
-.steps li:before{content:"0" counter(step);color:var(--mint);font:500 15px var(--mono);padding-top:6px}
-.steps h3{font-size:21px;letter-spacing:-.02em;line-height:1.25}
-.steps p{font-size:15px;margin-top:6px}
+/* Engagement overview */
+#approach{
+  color-scheme:dark;
+  color:#f5faff;
+  background:radial-gradient(ellipse at 50% 20%,#0d2635,transparent 80%),#071522;
+  --stage-size:clamp(132px,10.6vw,188px);
+  --stage-gap:clamp(28px,3vw,64px);
+  padding-block:clamp(70px,5.4vw,105px);
+}
+#approach .wrap{width:min(86%,max(1260px,70vw),1740px)}
+.process-head,.practice-picker,.practice-picker button,.handoff,.handoff-copy,.journey h3{display:flex;align-items:center}
+.process-head,.handoff{justify-content:space-between;gap:24px}
+.process-head{align-items:flex-end}
+#approach-title{font-size:clamp(36px,3.32vw,64px);line-height:1.15;letter-spacing:-.044em;margin-top:15px}
+#approach .eyebrow{color:#77efdc;font-size:clamp(12px,.8vw,16px)}
+.practice-picker{flex:none;background:#05101c;border:1px solid #35505f;padding:5px;gap:4px;border-radius:11px}
+.practice-picker button{justify-content:center;gap:10px;border-radius:7px;font-weight:700;font-size:clamp(14px,1vw,19px);padding:.92em 1.3em;line-height:1.22;color:#c8d8e2;transition:background .2s,color .2s}
+.practice-picker button:hover{background:#132f40;color:white}
+.practice-picker button[aria-pressed="true"]{background:#7ce9d7;color:#042629}
+.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;gap:var(--stage-gap);margin:clamp(44px,3.8vw,74px) 0;text-align:center}
+.journey li{position:relative}
+.stage-art{display:block;fill:none;width:var(--stage-size);margin:0 auto clamp(21px,1.45vw,30px);overflow:visible}
+.journey li:not(:last-child):before,.journey li:not(:last-child):after{content:"";position:absolute;top:calc(var(--stage-size) * .47)}
+.journey li:not(:last-child):before{left:calc(50% + var(--stage-size) * .56);width:calc(100% + var(--stage-gap) - var(--stage-size) * 1.12);height:1px;background:linear-gradient(90deg,#31556377,#579e9f)}
+.journey li:not(:last-child):after{width:7px;height:7px;border-right:1.5px solid #7acbc5;border-top:1.5px solid #7acbc5;right:calc(-50% - var(--stage-gap) + var(--stage-size) * .56);transform:translateY(-46%) rotate(45deg)}
+.journey h3{justify-content:center;gap:.5em;font-size:clamp(20px,1.5vw,30px);line-height:1.3;letter-spacing:-.028em}
+.journey h3 b{font-weight:725}
+.journey h3 span{color:#73e9d8;font:600 .68em var(--mono);letter-spacing:.015em}
+.journey p,.handoff-copy p{font-size:clamp(16px,1.1vw,21px);color:#c8d9e7;font-weight:500;line-height:1.68}
+.journey p{margin:13px auto 0;max-width:32ch;text-wrap:pretty}
+.handoff{border-radius:14px;border:1px solid #264551;background:linear-gradient(105deg,#11313e,#0d2232);padding:clamp(23px,1.8vw,36px) clamp(25px,2.3vw,46px)}
+.handoff-copy{gap:22px}
+.handoff-copy>.icon{width:clamp(30px,2.4vw,45px);height:auto;aspect-ratio:1;stroke-width:1.45;color:#70e9d9}
+.handoff h3{font-size:clamp(18px,1.23vw,25px);font-weight:700;letter-spacing:-.015em;line-height:1.4}
+.handoff-copy p{margin:5px 0 0;line-height:1.5;font-size:clamp(15px,1.03vw,20px)}
+.handoff .btn{font-size:clamp(14px,1vw,19px);min-height:48px;flex:none;padding:.95em 1.35em;border-color:#618091}
+.handoff .btn .icon{width:1.14em;height:1.14em}
+@media(max-width:1200px){
+  #approach .wrap{width:91%}
+  #approach{--stage-gap:24px}
+  .journey h3{font-size:1.78vw}
+}
+@media(max-width:1000px){
+  #approach .wrap{width:89%}
+  .journey{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px var(--stage-gap)}
+  .journey h3{font-size:21px}
+  .journey li:nth-child(2):before,.journey li:nth-child(2):after{display:none}
+  .practice-picker button{padding:.95em .95em;font-size:13px}
+  #approach-title{font-size:3.9vw}
+  .handoff-copy{gap:15px}
+}
+@media(max-width:810px){
+  #approach{padding-block:56px}
+  .process-head,.handoff{align-items:center;text-align:center;flex-direction:column}
+  #approach-title{font-size:clamp(29px,5.3vw,38px)}
+  #approach .eyebrow{justify-content:center}
+  #approach .eyebrow:after{content:"";width:26px;height:2px;background:currentColor}
+  .handoff-copy>.icon{display:none}
+  .handoff-copy p{max-width:46ch}
+  .handoff{gap:17px}
+  .journey{margin:34px 0}
+}
+@media(max-width:640px){
+  #approach{--stage-size:clamp(74px,21vw,102px)}
+  .journey{display:block;text-align:left;margin-block:12px 6px}
+  .journey li{display:grid;grid-template-columns:var(--stage-size) 1fr;column-gap:clamp(12px,3.6vw,19px);padding:24px 0;align-items:start}
+  .journey li+li{border-top:1px solid #263d4a}
+  .journey li:before,.journey li:after{display:none}
+  .stage-art{grid-row:1 / span 2;margin:0;align-self:center}
+  .journey h3{font-size:clamp(17px,4.4vw,21px);justify-content:flex-start}
+  .journey p{margin:7px 0 0;font-size:15px;max-width:none;line-height:1.55}
+  .practice-picker{width:min(100%,374px)}
+  .practice-picker button{padding:13px 0;flex:auto;gap:6px}
+  .handoff{padding:22px 17px}
+  .handoff-copy p{line-height:1.6;margin-top:8px}
+}
+@media(max-width:365px){
+  .practice-picker button .icon{display:none}
+  #approach-title{font-size:26px}
+  .journey li{grid-template-columns:60px 1fr;column-gap:10px}
+  .stage-art{width:68px;margin-left:-5px}
+  .journey h3{font-size:16px}
+  .journey p{font-size:14px}
+}
+
 details{border-bottom:1px solid var(--hair);padding:21px 0}
 details:first-child{padding-top:0}
 summary{display:flex;gap:24px;align-items:center;justify-content:space-between;list-style:none;font-size:18px;font-weight:700;letter-spacing:-.02em}
@@ -459,6 +536,110 @@ dialog .note{margin-top:14px;font-size:13px}
 <symbol id="secure" viewBox="0 0 24 24"><path d="M12 2Q7 5 3 5v6q0 7 9 11 9-4 9-11V5q-4 0-9-3ZM8 12l3 3 5-6"/></symbol>
 <symbol id="audit" viewBox="0 0 24 24"><path d="M10 22H4V2h12l4 4v4M8 7h5m-5 4h2m9 8 3 3"/><circle cx="16" cy="16" r="4.5"/></symbol>
 </defs></svg>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="pa-steel">
+    <stop stop-color="#236977"/><stop offset=".05" stop-color="#103b4c"/><stop offset=".44" stop-color="#0d273c"/>
+    <stop offset=".49" stop-color="#518192"/><stop offset=".53" stop-color="#193e50"/><stop offset=".96" stop-color="#092033"/><stop offset="1" stop-color="#5f9aa5"/>
+  </linearGradient>
+  <linearGradient id="pa-surface" x2=".86" y2="1">
+    <stop stop-color="#427484"/><stop offset=".42" stop-color="#102d42"/><stop offset=".8" stop-color="#14374c"/><stop offset="1" stop-color="#20707c"/>
+  </linearGradient>
+  <linearGradient id="pa-highlight" x2=".8" y2="1">
+    <stop stop-color="#f1fffe"/><stop offset=".3" stop-color="#85fae5"/><stop offset=".7" stop-color="#11a696"/><stop offset="1" stop-color="#61ffe1"/>
+  </linearGradient>
+  <linearGradient id="pa-glass" x1="0" y1="0" x2=".95" y2="1">
+    <stop stop-color="#c5fffc"/><stop offset=".16" stop-color="#48dece"/><stop offset=".5" stop-color="#0a767c"/>
+    <stop offset=".51" stop-color="#0b5e67"/><stop offset=".9" stop-color="#0b3549"/><stop offset="1" stop-color="#22a198"/>
+  </linearGradient>
+  <linearGradient id="pa-silver" x2=".95" y2=".6">
+    <stop stop-color="#f3ffff"/><stop offset=".3" stop-color="#8fcbd8"/><stop offset=".54" stop-color="#f7ffff"/><stop offset="1" stop-color="#65a9b8"/>
+  </linearGradient>
+  <linearGradient id="pa-pane" x2="0" y2="1">
+    <stop stop-color="#6effdb"/><stop offset=".32" stop-color="#28cbb7"/><stop offset="1" stop-color="#075b67"/>
+  </linearGradient>
+  <radialGradient id="pa-haze"><stop stop-color="#23edd4" stop-opacity=".62"/><stop offset="1" stop-color="#13cdd0" stop-opacity="0"/></radialGradient>
+  <filter id="pa-soft" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+  <path id="pa-tile" d="M-61-4 -8-30Q0-34 8-30L61-4Q69 0 61 4L8 30Q0 34-8 30L-61 4Q-69 0-61-4Z"/>
+  <g id="pa-foundation" transform="translate(100 110)">
+    <ellipse rx="95" ry="42" cy="8" fill="url(#pa-haze)" opacity=".4"/>
+    <use href="#pa-tile" y="9" transform="scale(1.28 1.17)" stroke="#50e7e2" stroke-width=".7" opacity=".25"/>
+    <use href="#pa-tile" y="10" stroke="#38e8d3" stroke-width="2.5" filter="url(#pa-soft)" opacity=".75"/>
+    <use href="#pa-tile" y="9" stroke="#7bf6e7" stroke-opacity=".7" fill="#0f293d"/>
+    <path d="M-65 0V8Q-65 10-61 12L-8 38Q0 42 8 38L61 12Q65 10 65 8V0Z" fill="url(#pa-steel)"/>
+    <path d="M-65 5Q-65 7-61 9L-8 35Q0 39 8 35L61 9Q65 7 65 5" stroke="#69ffeb" stroke-width="1.5"/>
+    <use href="#pa-tile" stroke="url(#pa-silver)" stroke-width="1.2" fill="url(#pa-surface)"/>
+    <use href="#pa-tile" transform="scale(.91)" stroke="#94f9fa" stroke-opacity=".52" stroke-width=".9"/>
+    <path d="M-44 0 0-22 44 0 0 22Z M-30 7 14-15 M-14 15 30-7 M-30-7 14 15 M-14-15 30 7" stroke="#8de6ea" stroke-width=".7" opacity=".36"/>
+    <ellipse rx="54" ry="20" fill="url(#pa-haze)"/>
+    <ellipse rx="32" ry="9" cy="2" fill="#001b2d" opacity=".85" filter="url(#pa-soft)"/>
+  </g>
+  <!-- Concentric target and alignment marks -->
+  <symbol id="pa-scope" viewBox="0 0 200 168">
+    <use href="#pa-foundation"/>
+    <g transform="translate(94 63) skewY(12) scale(.91 1)" stroke-linecap="round">
+      <circle cx="10" cy="-6" r="44" fill="#0b3848" stroke="#3bb6ae" stroke-width="1.7"/>
+      <circle cx="6" cy="-4" r="44" fill="url(#pa-steel)" stroke="#b3ffee" stroke-width="2"/>
+      <circle r="44" fill="url(#pa-surface)" stroke="url(#pa-highlight)" stroke-width="3"/>
+      <circle r="36" fill="url(#pa-glass)" stroke="#98fff2" stroke-width="1.2"/>
+      <circle r="24" fill="#0b3649" stroke="#bcf8f3" stroke-width="1.4"/>
+      <circle r="13" fill="url(#pa-pane)" stroke="#6cfad8" stroke-width="1.6"/>
+      <path d="M0-51v24M0 51V27M-51 0h24M51 0H27" stroke="#001e31" stroke-width="5"/>
+      <path d="M0-51v24M0 51V27M-51 0h24M51 0H27" stroke="#defffd" stroke-width="2.8"/>
+      <circle r="5.5" fill="white"/>
+    </g>
+  </symbol>
+  <!-- Evidence review -->
+  <symbol id="pa-assess" viewBox="0 0 200 168">
+    <use href="#pa-foundation"/>
+    <g transform="translate(93 56) skewY(-12)" stroke-linejoin="round">
+      <rect x="-31" y="-39" width="65" height="84" rx="6" fill="url(#pa-steel)" stroke="#7db4c6"/>
+      <rect x="-37" y="-36" width="65" height="84" rx="6" fill="url(#pa-surface)" stroke="url(#pa-silver)" stroke-width="2"/>
+      <rect x="-31" y="-30" width="53" height="71" rx="2" fill="#0e4654" stroke="#3ab5ac"/>
+      <path d="M-23-17h33M-23-7H3M-23 4H9M-23 15H-5M-23 26h15" stroke="#a1ebe6" stroke-linecap="round" stroke-width="3"/>
+    </g>
+    <g transform="translate(114 69) rotate(-39)" stroke-linecap="round">
+      <path d="M0 24V55" stroke="#89e2dd" stroke-width="13"/>
+      <path d="M0 28V55" stroke="#0d4b5a" stroke-width="10"/>
+      <path d="M-2 31V54" stroke="#2db4b1" stroke-width="3"/>
+      <path d="M-5 32H5" stroke="#a4eee8" stroke-width="2"/>
+      <circle cx="4" cy="3" r="25" fill="#0a2330" stroke="#0f9f92" stroke-width="6"/>
+      <circle r="25" fill="url(#pa-glass)" stroke="url(#pa-highlight)" stroke-width="5.5"/>
+      <circle r="22" stroke="#f5fffe" stroke-width="1"/>
+      <path d="M-15-7Q-10-17 1-17" stroke="#b4fffd" stroke-width="3" opacity=".7"/>
+    </g>
+  </symbol>
+  <!-- Risk ranking -->
+  <symbol id="pa-prioritize" viewBox="0 0 200 168">
+    <use href="#pa-foundation"/>
+    <g stroke-linejoin="round" stroke-width="1.1">
+      <path d="M55 85 68 78 81 85V106L68 113 55 106Z" fill="#163d54" stroke="#86bdd6"/>
+      <path d="M55 85l13 7v21l-13-7Z" fill="url(#pa-surface)" stroke="#80b7cb"/>
+      <path d="M55 85l13-7 13 7-13 7Z" fill="url(#pa-silver)" stroke="#b2e8f3"/>
+      <path d="M87 64 100 57 113 64V115L100 122 87 115Z" fill="#125567" stroke="#53b9c0"/>
+      <path d="M87 64l13 7v51l-13-7Z" fill="url(#pa-glass)" stroke="#54d6cc"/>
+      <path d="M87 64l13-7 13 7-13 7Z" fill="#66d9d4" stroke="#b2f7f2"/>
+      <path d="M119 34 132 27 145 34V106L132 113 119 106Z" fill="url(#pa-glass)" stroke="#71fce2"/>
+      <path d="M119 34l13 7v72l-13-7Z" fill="url(#pa-pane)" stroke="#90ffea"/>
+      <path d="M119 34l13-7 13 7-13 7Z" fill="#adfff2" stroke="#d9fff6"/>
+      <path d="M53 64 76 42 86 44 110 20M97 20h13v13" fill="none" stroke="url(#pa-highlight)" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <!-- Verified result -->
+  <path id="pa-badge" d="M0-51Q12-41 42-35V-4Q42 29 0 54Q-42 29-42-4V-35Q-12-41 0-51Z"/>
+  <symbol id="pa-verify" viewBox="0 0 200 168">
+    <use href="#pa-foundation"/>
+    <g transform="translate(95 63) skewY(10)" stroke-linejoin="round">
+      <use href="#pa-badge" x="10" y="-6" fill="#18525c" stroke="#5ad2cf" stroke-width="2"/>
+      <use href="#pa-badge" x="6" y="-3" fill="url(#pa-steel)" stroke="#49b3bb" stroke-width="2"/>
+      <use href="#pa-badge" fill="url(#pa-surface)" stroke="url(#pa-highlight)" stroke-width="3.2"/>
+      <use href="#pa-badge" transform="scale(.855)" fill="url(#pa-glass)" stroke="#a2fff2" stroke-width="1.7"/>
+      <path d="M-17-1 -4 13 19-13" fill="none" stroke="#065962" stroke-linecap="round" stroke-width="10"/>
+      <path d="M-17-3 -4 11 19-15" fill="none" stroke="#edfffd" stroke-linecap="round" stroke-width="8"/>
+    </g>
+  </symbol>
+</defs>
+</svg>
 <header>
   <div class="wrap header-in">
     <a href="#top" class="brand" aria-label="Adversyl home"><svg viewBox="0 0 44 42" class="mark" aria-hidden="true"><use href="#mark"/></svg>Adversyl</a>
@@ -962,18 +1143,51 @@ dialog .note{margin-top:14px;font-size:13px}
     </div>
   </section>
 
-  <section class="block" id="approach" aria-labelledby="approach-title">
-    <div class="wrap two-col">
-      <div><div class="eyebrow">Our approach</div><h2 id="approach-title">How Adversyl works</h2>
-        <p>We work with engineers, compliance teams and business leaders to answer three questions. What could go wrong? Who owns the risk? How will we know when it’s resolved?</p>
-        <a class="btn line" href="#reports"><svg class="icon" aria-hidden="true"><use href="#file"/></svg> View sample reports</a>
+  <section id="approach" aria-labelledby="approach-title">
+    <div class="wrap">
+      <div class="process-head">
+        <div>
+          <div class="eyebrow">Our approach</div>
+          <h2 id="approach-title">How we work with you</h2>
+        </div>
+        <div class="practice-picker" role="group" aria-label="Choose an engagement type">
+          <button data-process="vapt" aria-pressed="true" aria-controls="engagement"><svg class="icon" aria-hidden="true"><use href="#target"/></svg> Security testing</button>
+          <button data-process="grc" aria-pressed="false" aria-controls="engagement"><svg class="icon" aria-hidden="true"><use href="#govern"/></svg> GRC advisory</button>
+        </div>
       </div>
-      <ol class="steps">
-        <li><div><h3>Agree on scope</h3><p>We identify critical systems, business requirements and control owners. For testing, we agree on authorization, boundaries and safety limits.</p></div></li>
-        <li><div><h3>Check the evidence</h3><p>Our testers verify technical findings. Our GRC advisors compare policies and records with the way teams actually work.</p></div></li>
-        <li><div><h3>Prioritize action</h3><p>We explain potential business impact and work with your team to assign owners, set dates and agree on fixes.</p></div></li>
-        <li><div><h3>Verify progress</h3><p>We retest technical fixes or review updated control evidence, then document any remaining risks.</p></div></li>
-      </ol>
+
+      <div id="engagement">
+        <ol class="journey" role="list">
+          <li>
+            <svg class="stage-art" aria-hidden="true" viewBox="0 0 200 168"><use href="#pa-scope"/></svg>
+            <h3><span aria-hidden="true">01</span> <b>Define the scope</b></h3>
+            <p>We agree on which systems to test, when testing can run and what to exclude.</p>
+          </li>
+          <li>
+            <svg class="stage-art" aria-hidden="true" viewBox="0 0 200 168"><use href="#pa-assess"/></svg>
+            <h3><span aria-hidden="true">02</span> <b>Validate findings</b></h3>
+            <p>Our testers verify each weakness and identify the data or operations at risk.</p>
+          </li>
+          <li>
+            <svg class="stage-art" aria-hidden="true" viewBox="0 0 200 168"><use href="#pa-prioritize"/></svg>
+            <h3><span aria-hidden="true">03</span> <b>Prioritize fixes</b></h3>
+            <p>We rank findings by business impact and recommend a fix for each issue.</p>
+          </li>
+          <li>
+            <svg class="stage-art" aria-hidden="true" viewBox="0 0 200 168"><use href="#pa-verify"/></svg>
+            <h3><span aria-hidden="true">04</span> <b>Verify the changes</b></h3>
+            <p>We retest each fix and document which issues are resolved and which remain open.</p>
+          </li>
+        </ol>
+        <div class="handoff">
+          <div class="handoff-copy">
+            <svg class="icon" aria-hidden="true"><use href="#report"/></svg>
+            <div><h3>What you receive</h3>
+            <p id="process-docs" aria-live="polite">An executive summary, a technical report with recommended fixes and the results of retesting.</p></div>
+          </div>
+          <button class="btn line" aria-haspopup="dialog" id="process-example"><span>View sample report</span> <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1212,6 +1426,38 @@ function showReport(mode){
 }
 document.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>showReport(button.dataset.mode));
 showReport('grc');
+// Keep both practices in the same process overview.
+const stages = [...document.querySelectorAll('.journey li')];
+const testingSteps = stages.map(stage=>[stage.querySelector('b').textContent,stage.querySelector('p').textContent]);
+const testingDocs = $('#process-docs').textContent;
+const grcSteps = [
+  ['Set requirements','We confirm which standards apply, what to review and who owns each control.'],
+  ['Review controls','We review records and interview staff to see how controls work in practice.'],
+  ['Plan improvements','We rank gaps by risk and agree on owners and deadlines for each action.'],
+  ['Confirm progress','We review the updated evidence and flag any remaining gaps before your audit.']
+];
+const practiceButtons = [...document.querySelectorAll('[data-process]')];
+let practice = 'vapt';
+function selectProcess(key){
+  practice = key;
+  practiceButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.process===key)));
+  const content = key==='grc' ? grcSteps : testingSteps;
+  stages.forEach((stage,i)=>{
+    stage.querySelector('b').textContent=content[i][0];
+    stage.querySelector('p').textContent=content[i][1];
+  });
+  $('#process-docs').textContent=key==='grc'
+    ? 'A control gap assessment, an action plan with owners and a checklist of audit evidence.'
+    : testingDocs;
+  $('#process-example').setAttribute('aria-label','View sample report for '+(key==='grc'?'GRC advisory':'security testing'));
+}
+practiceButtons.forEach(b=>b.onclick=()=>selectProcess(b.dataset.process));
+selectProcess(practice);
+$('#process-example').onclick=()=>{
+  showReport(practice);
+  launch(sample);
+};
+
 $('#read').onclick=()=>launch(sample);
 $('#print').onclick=()=>window.print();
 function registerPractice(key,label,services){
