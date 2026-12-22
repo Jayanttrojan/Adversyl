@@ -940,20 +940,41 @@ footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width
 #request small{font-size:.9em;color:#526679;line-height:1.5}
 #scope-help{margin-top:.68em;display:flex;align-items:flex-start;gap:.48em}
 #scope-help .icon{color:#42667a;width:1.14em;height:1.14em;margin-top:.13em}
-.request-actions{gap:.9em;flex-wrap:wrap;margin-top:.12em}
-.request-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:3.28em;font-weight:700;
-  gap:.68em;font-size:1.02em;line-height:1.3;padding:.9em 1.4em;border-radius:.52em;transition:background .2s,border-color .2s}
-.request-actions .btn{background:#066e66;color:white;border:1px solid transparent}
-.request-actions .btn:hover{background:#045a53;box-shadow:0 3px 9px #073b3515}
-.request-actions .btn .icon,.request-actions .copy .icon{height:1.17em;width:1.17em}
-.request-actions .copy{color:#19334a;border:1px solid #bfced9;background:#fff}
-.request-actions .copy:hover{background:#f2f8f9;border-color:#829faf}
-#feedback{margin-top:-.65em}
+#request .request-trap{display:none}
+.request-body,.enquiry-success{grid-area:1/1;min-width:0}
+.request-body{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--contact-gap)}
+.request-actions{flex-direction:column;gap:.77em;margin-top:.12em}
+#submit-enquiry{
+  width:100%;padding:1em 1.4em;gap:.75em;min-height:3.35em;border-radius:.53em;
+  color:#fff;background:#056d65;font-size:1.06em;line-height:1.3;font-weight:720;
+}
+#submit-enquiry:not(:disabled):hover{background:#045851;box-shadow:0 4px 12px #043b351a}
+#submit-enquiry .icon{height:1.25em;width:1.25em;stroke-width:1.75;transition:transform .18s}
+#submit-enquiry:not(:disabled):hover .icon{transform:translate(.13em,-.12em)}
+#request[aria-busy=true] #submit-enquiry{background:#275f5e;cursor:progress}
+#request[aria-busy=true] #submit-enquiry .icon{display:none}
+#request[aria-busy=true] #submit-enquiry:after{
+  content:"";width:1.1em;height:1.1em;border-radius:50%;border:2px solid #ffffff65;border-top-color:#fff;
+  animation:enquiry-wait .8s linear infinite
+}
+@keyframes enquiry-wait{to{transform:rotate(360deg)}}
+.request-privacy{text-align:center;text-wrap:balance}
+.request-privacy a{color:#08655f;font-weight:700;text-decoration:underline;text-underline-offset:.17em}
+#feedback{color:#96391e;font-size:.98em;line-height:1.5;width:100%;font-weight:600}
+#feedback:not(:empty){background:#fff3e9;padding:.8em 1em;border:1px solid #ebcdb8;border-radius:.52em}
+#feedback:empty{position:absolute}
+#request.submitted .request-body{visibility:hidden}
+.enquiry-success{display:grid;align-self:center;justify-items:center;text-align:center;padding:1em 0}
+.success-mark{width:4.5em;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#dcf8f1;border:1px solid #aae7db;color:#007266}
+.success-mark .icon{width:53%;height:53%}
+.enquiry-success h3{font-size:1.85em;line-height:1.25;font-weight:740;letter-spacing:-.035em;margin:.85em 0 .52em;outline:none}
+.enquiry-success p{font-size:1.05em;line-height:1.65;color:#415b6d;max-width:40ch;text-wrap:pretty}
+#new-enquiry{display:inline-flex;align-items:center;gap:.56em;color:#056d65;margin-top:1.2em;min-height:44px;font-weight:750}
+#new-enquiry:hover,.request-privacy a:hover{color:#024440;text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:1170px){
   .contact-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:5%}
   #contact-title{font-size:4.25vw}
   .contact-intro p{font-size:16px}
-  .request-actions button{padding-inline:1.14em}
 }
 @media(max-width:1020px){
   .contact-fields{grid-template-columns:minmax(0,1fr)}
@@ -961,7 +982,6 @@ footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width
   .contact-layout{gap:4%;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
   #contact-title{font-size:4.43vw}
   .contact-intro{padding-top:48px}
-  .request-actions button{padding-inline:1em;font-size:13px}
 }
 @media(max-width:810px){
   #contact{padding-block:48px}
@@ -972,7 +992,6 @@ footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width
   #contact .email{margin-top:1.26em}
   .contact-art{width:207%;left:-23%;height:116%;bottom:-20%;mask-image:linear-gradient(to right,transparent 34%,#000 47%)}
   #request{position:relative;z-index:1;padding:clamp(22px,4.6vw,30px)}
-  .request-actions button{font-size:14px}
 }
 @media(max-width:600px){
   #contact{padding-block:41px}
@@ -985,11 +1004,6 @@ footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width
   #choice,#service-value{padding-right:2.3em}
   #request input,#choice,#service-value{min-height:2.94em}
   #request textarea{min-height:6em}
-}
-@media(max-width:480px){
-  .request-actions{display:grid;grid-template-columns:1fr;gap:9px}
-  .request-actions button{width:100%;font-size:14px}
-  #feedback{text-align:center;margin-top:-.25em}
 }
 @media(max-width:360px){
   #request{padding-inline:16px}
@@ -1031,7 +1045,8 @@ footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width
   <path fill="currentColor" fill-opacity=".07" d="M33.5 18V7.5a3 3 0 0 0-3-3h-21a3 3 0 0 0-3 3V33a3 3 0 0 0 3 3H19M13 12h14m-14 6h7.4M13 24h4"/>
   <circle stroke="#d1fff9" cx="29" cy="28" r="8.5"/><path d="m25.2 28 2.7 2.7 5-5.5"/>
 </symbol>
-<symbol id="contactCopy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="13" rx="2.3"/><path d="M15 5V4.7a2.2 2.2 0 0 0-2.2-2.2h-8a2.2 2.2 0 0 0-2.2 2.2v8A2.2 2.2 0 0 0 4.8 15H5"/></symbol>
+<symbol id="enquirySend" viewBox="0 0 24 24"><path d="m21.4 2.8-7.2 18.7-3.4-8.3-8.3-3.4Z"/><path d="M10.8 13.2 21.4 2.8"/></symbol>
+<symbol id="enquiryCheck" viewBox="0 0 24 24"><path d="m4.5 12.4 5 5 10-10.5" stroke-width="2.4"/></symbol>
 <symbol id="contactLock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M7.5 10V7.2a4.5 4.5 0 0 1 9 0V10M12 14v3"/></symbol>
 <symbol id="mailIcon" viewBox="0 0 24 24">
   <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3.5 6 12 13l8.5-7"/>
@@ -1906,41 +1921,49 @@ footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width
           <span><small>Email our team</small>info@adversyl.com <svg class="icon" aria-hidden="true"><use href="#up"/></svg></span>
         </a>
       </div>
-      <form id="request" aria-labelledby="request-title">
-        <h3 id="request-title">Request a consultation</h3>
-        <div class="contact-fields">
-          <label for="request-email">Work email
-            <input id="request-email" type="email" name="email" autocomplete="email" placeholder="you@company.com" required maxlength="200">
-          </label>
-          <label for="choice">Service of interest
-            <span class="service-choice">
-              <select id="choice" name="service">
-                <option>Help me choose</option>
-                <option>Combined security testing and GRC</option>
-                <optgroup id="vapt-options" label="Risk &amp; Resilience Services — VAPT"></optgroup>
-                <optgroup id="grc-options" label="Governance, Risk &amp; Compliance — GRC"></optgroup>
-              </select>
-              <span id="service-value" aria-hidden="true" hidden></span>
-              <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
-            </span>
-          </label>
-        </div>
-        <div class="contact-message">
-          <div class="message-heading">
-            <label for="scope">Project details</label>
-            <span id="scope-count" aria-hidden="true">0 / 800</span>
+      <form id="request" action="https://formsubmit.co/info@adversyl.com" method="post" aria-label="Request a consultation">
+        <div class="request-body">
+          <h3 id="request-title">Request a consultation</h3>
+          <div class="contact-fields">
+            <label for="request-email">Work email
+              <input id="request-email" type="email" name="email" autocomplete="email" placeholder="you@company.com" required maxlength="200">
+            </label>
+            <label for="choice">Service of interest
+              <span class="service-choice">
+                <select id="choice" name="service">
+                  <option>Help me choose</option>
+                  <option>Combined security testing and GRC</option>
+                  <optgroup id="vapt-options" label="Risk &amp; Resilience Services — VAPT"></optgroup>
+                  <optgroup id="grc-options" label="Governance, Risk &amp; Compliance — GRC"></optgroup>
+                </select>
+                <span id="service-value" aria-hidden="true" hidden></span>
+                <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+              </span>
+            </label>
           </div>
-          <textarea id="scope" name="scope" maxlength="800" rows="3" placeholder="What should we review, and when?" aria-describedby="scope-help" required></textarea>
-          <small id="scope-help"><svg class="icon" aria-hidden="true"><use href="#contactLock"/></svg> Please leave out passwords and sensitive information.</small>
+          <div class="contact-message">
+            <div class="message-heading">
+              <label for="scope">Project details</label>
+              <span id="scope-count" aria-hidden="true">0 / 800</span>
+            </div>
+            <textarea id="scope" name="scope" maxlength="800" rows="3" placeholder="What should we review, and when?" aria-describedby="scope-help" required></textarea>
+            <small id="scope-help"><svg class="icon" aria-hidden="true"><use href="#contactLock"/></svg> Please leave out passwords and sensitive information.</small>
+          </div>
+          <input type="hidden" name="_subject" value="Adversyl | New website enquiry">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" class="request-trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="request-actions">
+            <button class="btn" id="submit-enquiry" type="submit"><span>Submit Enquiry</span> <svg class="icon" aria-hidden="true"><use href="#enquirySend"/></svg></button>
+            <small class="request-privacy"><a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit</a> processes your enquiry and stores it for 30 days.</small>
+            <p id="feedback" role="alert"></p>
+          </div>
         </div>
-        <div class="request-actions">
-          <button class="btn" type="submit" aria-describedby="feedback">Open email draft <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button>
-          <button type="button" class="copy" id="copy"><svg class="icon" aria-hidden="true"><use href="#contactCopy"/></svg> Copy request</button>
+        <div class="enquiry-success" hidden>
+          <div class="success-mark"><svg class="icon" aria-hidden="true"><use href="#enquiryCheck"/></svg></div>
+          <h3 tabindex="-1">Enquiry submitted</h3>
+          <p>Thank you for contacting Adversyl. Our team will review your enquiry and reply to your work email.</p>
+          <button id="new-enquiry" type="button">Submit another enquiry <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
-        <small id="feedback" role="status">You’ll review and send the draft in your email app.</small>
-        <label id="manual" hidden>Copy this request into an email to info@adversyl.com
-          <textarea readonly rows="4"></textarea>
-        </label>
       </form>
     </div>
   </section>
@@ -2348,49 +2371,90 @@ document.querySelectorAll('[data-faq-report]').forEach(link=>link.addEventListen
   if(!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey)selectProcess(link.dataset.faqReport);
 }));
 
-const form=$('#request'), feedback=$('#feedback'), manual=$('#manual');
+// The native POST remains available without JavaScript. Enhanced submissions
+// use the same recipient and display the provider's result on this page.
+const form=$('#request'), feedback=$('#feedback'), submitEnquiry=$('#submit-enquiry');
 const scope=$('#scope'), serviceValue=$('#service-value'), scopeCount=$('#scope-count');
-const defaultFeedback=feedback.textContent;
-function clearFeedback(){
-  manual.hidden=true;
-  feedback.textContent=defaultFeedback;
+const resultPanel=$('.enquiry-success');
+const requestInputs=[$('#request-email'), choice, scope, submitEnquiry];
+function syncEnquiryFields(){
   serviceValue.textContent=choice.value;
   serviceValue.hidden=false;
   scopeCount.textContent=scope.value.length+' / '+scope.maxLength;
   scope.setCustomValidity(scope.value && !scope.value.trim()?'Please add a brief description of your project.':'');
 }
+function clearFeedback(){
+  feedback.textContent='';
+  resultPanel.hidden=true;
+  form.classList.remove('submitted');
+  syncEnquiryFields();
+}
 form.addEventListener('input',clearFeedback);
 choice.addEventListener('change',clearFeedback);
-window.addEventListener('pageshow',clearFeedback);
-clearFeedback();
-function requestText(){
-  const data=new FormData(form);
-  return 'Adversyl enquiry – '+data.get('service')+'\n\n'+data.get('scope').trim()+'\n\nContact: '+data.get('email');
+window.addEventListener('pageshow',syncEnquiryFields);
+syncEnquiryFields();
+$('#new-enquiry').onclick=()=>{
+  clearFeedback();
+  $('#request-email').focus();
+};
+function sending(active){
+  form.setAttribute('aria-busy',String(active));
+  requestInputs.forEach(input=>input.disabled=active);
+  submitEnquiry.querySelector('span').textContent=active?'Submitting…':'Submit Enquiry';
 }
-form.onsubmit=e=>{
-  e.preventDefault();
-  manual.hidden=true;
-  feedback.textContent='If your email app didn’t open, copy the request and email info@adversyl.com.';
-  location.href='mailto:info@adversyl.com?subject='+encodeURIComponent('Adversyl enquiry – '+choice.value)+'&body='+encodeURIComponent(requestText());
-};
-$('#copy').onclick=async()=>{
+function buttonInView(){
+  const bounds=submitEnquiry.getBoundingClientRect();
+  return bounds.top<innerHeight && bounds.bottom>0 && !document.querySelector('dialog[open]');
+}
+function showEnquiryError(message){
+  feedback.textContent=message;
+  if(buttonInView())feedback.scrollIntoView({block:'nearest'});
+}
+form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(submitEnquiry.disabled || !resultPanel.hidden)return;
+  syncEnquiryFields();
   if(!form.reportValidity())return;
-  const draft=requestText();
-  try{
-    await navigator.clipboard.writeText(draft);
-    if(draft!==requestText())return;
-    manual.hidden=true;
-    feedback.textContent='Request copied. Paste it into an email to info@adversyl.com.';
-  }catch{
-    if(draft!==requestText())return;
-    feedback.textContent='Automatic copying is unavailable. The text below is ready to copy.';
-    manual.hidden=false;
-    const area=manual.querySelector('textarea');
-    area.value=draft;
-    area.focus();
-    area.select();
+  const data=new FormData(form);
+  if(data.get('_honey'))return;
+  data.set('scope',scope.value.trim());
+  if(location.protocol==='file:'){
+    showEnquiryError('Please use the online form or contact info@adversyl.com to submit your enquiry.');
+    return;
   }
-};
+  const endpoint=new URL(form.action);
+  endpoint.pathname='/ajax'+endpoint.pathname;
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),20000);
+  feedback.textContent='';
+  sending(true);
+  try{
+    const response=await fetch(endpoint,{
+      method:'POST',headers:{Accept:'application/json'},body:data,credentials:'omit',
+      referrerPolicy:'strict-origin',redirect:'error',signal:controller.signal
+    });
+    if(response.status===429){
+      showEnquiryError('Too many requests. Please wait a few minutes and try again.');
+      return;
+    }
+    const result=await response.json();
+    if(/activat|confirm (your|the) email|verify (your|the) email/i.test(result?.message || '')){
+      showEnquiryError('Online enquiries are awaiting activation. Please email info@adversyl.com directly.');
+      return;
+    }
+    if(!response.ok || (result?.success!==true && result?.success!=='true'))throw new Error('Submission not confirmed');
+    form.reset();
+    syncEnquiryFields();
+    form.classList.add('submitted');
+    resultPanel.hidden=false;
+    if(buttonInView())resultPanel.querySelector('h3').focus();
+  }catch{
+    showEnquiryError('We couldn’t confirm your submission. Please try again or email info@adversyl.com. Your details are still in the form.');
+  }finally{
+    clearTimeout(timer);
+    sending(false);
+  }
+});
 
 // Use the operating system pointer until an actual mouse moves in the page.
 const halo = document.getElementById('halo');
