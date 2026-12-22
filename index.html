@@ -150,8 +150,6 @@ h2{font-size:clamp(35px,3.55vw,58px);letter-spacing:-.055em;line-height:1.12;fon
 .split{justify-content:space-between;gap:6%;align-items:end;margin-bottom:42px}
 .split p{color:var(--muted);max-width:380px;font-size:16px}
 
-.two-col{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:10%;align-items:start}
-.two-col p{color:var(--muted);margin-top:20px;line-height:1.75}
 /* Engagement overview */
 #approach{
   color-scheme:dark;
@@ -347,17 +345,6 @@ h2{font-size:clamp(35px,3.55vw,58px);letter-spacing:-.055em;line-height:1.12;fon
   .faq-panel details[open] summary:after{content:"−"}
 }
 
-#contact{background:radial-gradient(ellipse at 20% 15%,#0a2933,transparent 52%)}
-.email{display:inline-block;color:var(--mint);margin-top:23px;text-decoration:underline;text-underline-offset:6px}
-form{display:grid;gap:20px;min-width:0}
-label{font-weight:650;font-size:14px;min-width:0}
-input,select,textarea{display:block;width:100%;border:1px solid #354958;border-radius:7px;padding:13px;background:#0b1c29;font-weight:500;font-size:16px;margin-top:8px;color-scheme:dark}
-textarea{resize:vertical;min-height:110px}
-input::placeholder,textarea::placeholder{color:#93a6b5}
-.request-actions{gap:21px;flex-wrap:wrap}
-form small{color:#b6c8d6;font-size:13px}
-.copy{font-size:14px;font-weight:650;color:white}
-.copy:hover{color:var(--mint)}
 footer{border-top:1px solid var(--line);padding-block:32px}
 footer .wrap{justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--muted);font-size:14px}
 footer .brand{font-size:21px;color:var(--ice)}footer .mark{width:30px}
@@ -410,11 +397,9 @@ dialog .note{margin-top:14px;font-size:13px}
 
  .btn{padding:13px 16px;font-size:14px;min-height:48px}
  .eyebrow{font-size:11px}
- .two-col{grid-template-columns:1fr 1fr}
 
  .nav{gap:18px;font-size:13px}.header-in{gap:12px}.header-in>.btn{padding-inline:13px}
  .split{align-items:start;flex-direction:column;gap:16px}.split p{max-width:55ch}
- .two-col{gap:6%}
 }
 @media(max-width:810px){
  html{scroll-padding-top:70px}
@@ -433,9 +418,7 @@ dialog .note{margin-top:14px;font-size:13px}
  .eyebrow{font-size:10.5px;gap:9px}.eyebrow:before{width:22px}
 
  .block{padding-block:64px}
- .two-col{grid-template-columns:minmax(0,1fr);gap:32px}
 
- .two-col p{margin-top:14px}
 }
 @media(max-width:600px){
  .wrap{width:89%}.header-in{gap:7px}.brand{font-size:20px;gap:6px}.brand .mark{width:30px}
@@ -800,17 +783,6 @@ main .hero .eyebrow:before{mask-image:none}
 #reports .dashboard{border-color:#d5e1ea}
 #reports .hint{display:flex;align-items:flex-start;gap:.6em;line-height:1.5;color:#526572}
 #reports .hint .icon{width:1.15em;margin-top:.18em;height:1.15em;color:#407282}
-#contact{background:radial-gradient(ellipse at 0 100%,#092a42,transparent 54%),linear-gradient(127deg,#071321,#040d1a)}
-#contact .two-col{align-items:center;gap:8%}
-#contact p{max-width:46ch;text-wrap:pretty;color:#c2d0dc}
-#contact .email{font-size:1.1em;display:inline-flex;align-items:center;gap:.65em;text-decoration:none;font-weight:680;padding:.4em 0;letter-spacing:0}
-#contact .email:hover{text-decoration:underline}
-#request{padding:clamp(22px,2.4vw,52px);background:linear-gradient(125deg,#0f2338,#0b1b2e);border:1px solid #273d54;border-radius:17px;gap:1.14em}
-#request input,#request select,#request textarea{background:#061425;border-color:#365069;line-height:1.5}
-#request .copy{color:#d0e3ef}
-#request .copy:hover{color:var(--mint)}
-#request .btn{border-radius:var(--edge)}
-#request #feedback{line-height:1.5;margin-top:-.19em}
 footer{background:#040d1a}
 footer .wrap{line-height:1.5}
 footer .brand{font-size:1.55em}
@@ -832,18 +804,10 @@ footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width
   #services .service-row .icon:first-child{width:1.3em;height:1.3em}
   #services .service-row .icon:last-child{width:1.05em;height:1.05em}
   .practices{gap:clamp(24px,2.1vw,50px)}
-  #services-title,#approach-title,#reports-title,#contact-title{font-size:clamp(34px,3.26vw,80px);letter-spacing:-.045em;font-weight:720;line-height:1.15;margin-top:.34em}
-  #reports-title,#contact-title{font-size:clamp(35px,3.41vw,86px)}
-  #contact .two-col p,.report-layout p{font-size:clamp(17px,1.22vw,28px);line-height:1.72;margin-top:1.35em}
-  #contact .two-col p{max-width:36ch}
-  #contact .email{font-size:clamp(18px,1.34vw,30px);margin-top:1.25em}
-  #request,footer .wrap{font-size:clamp(14px,1.03vw,22px)}
-  #request label,#request button{font-size:1em}
-  #request .btn{font-size:1.05em;min-height:3.3em;padding:.92em 1.31em}
-  #request .btn .icon{width:1.2em;height:1.2em}
-  #request small{font-size:.91em}
-  #request input,#request select,#request textarea{font-size:clamp(16px,1.1vw,24px);margin-top:.47em;padding:.8em}
-  #request textarea{min-height:6.5em}
+  #services-title,#approach-title,#reports-title{font-size:clamp(34px,3.26vw,80px);letter-spacing:-.045em;font-weight:720;line-height:1.15;margin-top:.34em}
+  #reports-title{font-size:clamp(35px,3.41vw,86px)}
+  .report-layout p{font-size:clamp(17px,1.22vw,28px);line-height:1.72;margin-top:1.35em}
+  footer .wrap{font-size:clamp(14px,1.03vw,22px)}
   #reports .hint{font-size:clamp(14px,1.02vw,22px)}
   .dashboard{font-size:clamp(15px,1.1vw,25px);padding:clamp(26px,2.4vw,56px)}
   .report-options button{font-size:.93em;min-height:3.15em}
@@ -872,30 +836,147 @@ footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width
 }
 @media(max-width:980px){
   .practice .orbit{width:51%}
-  #services-title,#reports-title,#contact-title{font-size:clamp(32px,4.2vw,39px);letter-spacing:-.044em}
+  #services-title,#reports-title{font-size:clamp(32px,4.2vw,39px);letter-spacing:-.044em}
   #services .split{gap:12px}
-  #contact .two-col{gap:6%}
-  #request{padding:19px}
-  #request .request-actions{gap:14px}
 }
 @media(max-width:810px){
-  #contact .two-col{gap:30px}
-  #contact .email{margin-top:12px;font-size:16px}
-  #contact p{max-width:58ch}
-  #contact-title{max-width:19ch}
   footer .wrap{row-gap:20px}
 }
 @media(max-width:600px){
   .block,#approach{padding-block:51px}
-  #contact .two-col{gap:24px}
-  #request{padding:18px;gap:16px}
-  #request .btn{font-size:13px;gap:6px;padding-inline:13px;min-height:43px}
-  #request .copy{font-size:13px}
-  #request input,#request select,#request textarea{padding:10px}
   footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px 13px}
   footer .brand,footer .wrap span{grid-column:1/-1}
   footer .wrap span{padding-top:19px;border-top:1px solid var(--line);grid-row:4}
   footer .wrap a:last-child{grid-column:1/-1;grid-row:3}
+}
+
+/* Project enquiries */
+#contact{
+  --contact-gap:clamp(16px,1.42vw,32px);
+  position:relative;isolation:isolate;overflow:hidden;
+  padding-block:clamp(58px,5.3vw,132px);
+  background:radial-gradient(ellipse at 40% 100%,#08394c,transparent 58%),
+    radial-gradient(ellipse at 86% 36%,#102941,transparent 58%),#051322;
+  color:#f6fbff;
+}
+.contact-layout{display:grid;grid-template-columns:minmax(0, .82fr) minmax(0,1.18fr);gap:7%;align-items:stretch}
+.contact-intro{padding-top:clamp(19px,2vw,54px)}
+#contact-title{font-size:clamp(40px,4.16vw,99px);font-weight:700;line-height:1.09;letter-spacing:-.044em;word-spacing:.01em;margin:.36em 0}
+#contact-title span{display:block;color:var(--mint)}
+.contact-intro p{font-size:clamp(17px,1.25vw,28px);color:#c5d4e3;line-height:1.7;max-width:25em;text-wrap:pretty}
+.contact-art{
+  position:absolute;bottom:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:-1;
+}
+#contact .email{
+  display:inline-flex;gap:.84em;align-items:center;margin-top:1.6em;color:#f5fbff;
+  font-size:clamp(18px,1.4vw,31px);font-weight:690;line-height:1.34;letter-spacing:-.018em;
+}
+.mail-badge{display:grid;place-items:center;width:2.55em;aspect-ratio:1;border-radius:50%;color:var(--mint);background:#0f353f;border:1px solid #64ecd950}
+.mail-badge .icon{width:1.19em;height:1.19em}
+.email small{display:block;color:#b6c8d8;font-size:.72em;font-weight:550;margin-bottom:.23em;letter-spacing:0}
+.email .icon:last-child:not(:first-child){color:var(--mint);width:.9em;height:.9em;margin-left:.3em;vertical-align:-.06em;transition:transform .18s}
+.email:hover .icon:last-child:not(:first-child){transform:translate(.13em,-.13em)}
+.email:hover .mail-badge{background:#16444b;border-color:#6cf0d9}
+#request{
+  color-scheme:light;color:#102435;background:#fff;box-shadow:0 18px 50px #010c1c30;
+  border-radius:clamp(16px,1.37vw,30px);padding:clamp(28px,2.65vw,64px);
+  display:grid;grid-template-columns:minmax(0,1fr);gap:var(--contact-gap);
+  font-size:clamp(14px,1.03vw,23px);line-height:1.45;min-width:0;
+}
+#request-title{font-size:1.8em;letter-spacing:-.04em;line-height:1.24;font-weight:740;margin-bottom:.12em}
+.contact-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:var(--contact-gap)}
+#request label{display:block;min-width:0;font-size:1em;color:#203448;font-weight:690}
+#request .contact-fields label{display:flex;flex-direction:column}
+#request input{flex:auto}
+#request input,#request textarea,#choice,#service-value{
+  display:block;width:100%;border:1px solid #bdccd7;background:#fbfcfe;border-radius:.51em;
+  padding:.79em .94em;color:#172e41;line-height:1.45;font-size:max(16px,1.04em);font-weight:500;
+  transition:box-shadow .17s,background .17s,border-color .17s;
+}
+#request input,#request textarea,.service-choice{margin-top:clamp(8px,.54vw,12px)}
+#request input,.service-choice,#choice,#service-value{min-height:3.1em}
+#request input::placeholder,#request textarea::placeholder{color:#607386;opacity:1}
+#request textarea{resize:vertical;min-height:6.45em}
+.service-choice{position:relative;display:block}
+#choice{appearance:none}
+#choice,#service-value{padding-right:2.45em}
+#service-value{pointer-events:none;overflow-wrap:anywhere}
+.service-choice>.icon{position:absolute;right:.96em;top:50%;transform:translateY(-50%);color:#294459;pointer-events:none}
+.service-choice:has(#service-value:not([hidden])) #choice{position:absolute;inset:0;height:100%;opacity:0}
+#request input:hover,#request textarea:hover,.service-choice:hover :is(#choice,#service-value){border-color:#7e99ab}
+#request input:focus,#request textarea:focus,#choice:focus,#choice:focus+#service-value{
+  outline:2px solid transparent;border-color:#087c72;box-shadow:0 0 0 3px #14ad9826;background:white;
+}
+.message-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#scope-count{font-size:.86em;color:#586d80;font-variant-numeric:tabular-nums}
+#request small{font-size:.9em;color:#526679;line-height:1.5}
+#scope-help{margin-top:.68em;display:flex;align-items:flex-start;gap:.48em}
+#scope-help .icon{color:#42667a;width:1.14em;height:1.14em;margin-top:.13em}
+.request-actions{gap:.9em;flex-wrap:wrap;margin-top:.12em}
+.request-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:3.28em;font-weight:700;
+  gap:.68em;font-size:1.02em;line-height:1.3;padding:.9em 1.4em;border-radius:.52em;transition:background .2s,border-color .2s}
+.request-actions .btn{background:#066e66;color:white;border:1px solid transparent}
+.request-actions .btn:hover{background:#045a53;box-shadow:0 3px 9px #073b3515}
+.request-actions .btn .icon,.request-actions .copy .icon{height:1.17em;width:1.17em}
+.request-actions .copy{color:#19334a;border:1px solid #bfced9;background:#fff}
+.request-actions .copy:hover{background:#f2f8f9;border-color:#829faf}
+#feedback{margin-top:-.65em}
+@media(max-width:1170px){
+  .contact-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:5%}
+  #contact-title{font-size:4.25vw}
+  .contact-intro p{font-size:16px}
+  .request-actions button{padding-inline:1.14em}
+}
+@media(max-width:1020px){
+  .contact-fields{grid-template-columns:minmax(0,1fr)}
+  #request{padding:25px}
+  .contact-layout{gap:4%;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+  #contact-title{font-size:4.43vw}
+  .contact-intro{padding-top:48px}
+  .request-actions button{padding-inline:1em;font-size:13px}
+}
+@media(max-width:810px){
+  #contact{padding-block:48px}
+  .contact-layout{display:block;max-width:635px}
+  .contact-intro{position:relative;padding:0 0 39px}
+  #contact-title{font-size:clamp(36px,7.2vw,48px);margin-block:.39em}
+  .contact-intro p{max-width:25em;font-size:16px}
+  #contact .email{margin-top:1.26em}
+  .contact-art{width:207%;left:-23%;height:116%;bottom:-20%;mask-image:linear-gradient(to right,transparent 34%,#000 47%)}
+  #request{position:relative;z-index:1;padding:clamp(22px,4.6vw,30px)}
+  .request-actions button{font-size:14px}
+}
+@media(max-width:600px){
+  #contact{padding-block:41px}
+  .contact-intro{padding-bottom:35px}
+  .contact-intro p{font-size:15px;line-height:1.58}
+  .contact-art{left:-14%;width:195%;height:109%;bottom:-46%;mask-image:linear-gradient(to right,transparent 38%,#000 56%)}
+  #request{padding:23px 20px}
+  #request-title{font-size:1.54em;margin-bottom:.04em}
+  #request input,#request textarea,#choice,#service-value{padding:.71em .79em}
+  #choice,#service-value{padding-right:2.3em}
+  #request input,#choice,#service-value{min-height:2.94em}
+  #request textarea{min-height:6em}
+}
+@media(max-width:480px){
+  .request-actions{display:grid;grid-template-columns:1fr;gap:9px}
+  .request-actions button{width:100%;font-size:14px}
+  #feedback{text-align:center;margin-top:-.25em}
+}
+@media(max-width:360px){
+  #request{padding-inline:16px}
+  #request-title{font-size:1.36em}
+  .contact-intro p{font-size:14.5px}
+  #contact-title{font-size:33px}
+  .contact-art{bottom:-52%}
+}
+@media(forced-colors:active){
+  #request{border:1px solid CanvasText}
+  #choice:focus+#service-value{outline-color:Highlight}
+}
+@supports not selector(:has(*)){
+  #service-value:not([hidden]){display:none}
 }
 
 </style>
@@ -923,6 +1004,8 @@ footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width
   <path fill="currentColor" fill-opacity=".07" d="M33.5 18V7.5a3 3 0 0 0-3-3h-21a3 3 0 0 0-3 3V33a3 3 0 0 0 3 3H19M13 12h14m-14 6h7.4M13 24h4"/>
   <circle stroke="#d1fff9" cx="29" cy="28" r="8.5"/><path d="m25.2 28 2.7 2.7 5-5.5"/>
 </symbol>
+<symbol id="contactCopy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="13" rx="2.3"/><path d="M15 5V4.7a2.2 2.2 0 0 0-2.2-2.2h-8a2.2 2.2 0 0 0-2.2 2.2v8A2.2 2.2 0 0 0 4.8 15H5"/></symbol>
+<symbol id="contactLock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M7.5 10V7.2a4.5 4.5 0 0 1 9 0V10M12 14v3"/></symbol>
 <symbol id="mailIcon" viewBox="0 0 24 24">
   <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3.5 6 12 13l8.5-7"/>
 </symbol>
@@ -1398,25 +1481,335 @@ footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width
     </div>
   </section>
 
-  <section class="block" id="contact" aria-labelledby="contact-title">
-    <div class="wrap two-col">
-      <div><div class="eyebrow">Get in touch</div><h2 id="contact-title">Talk to a cybersecurity expert</h2>
-        <p>Tell us about an upcoming launch, an audit deadline or a security concern. Please leave out passwords, sensitive data and confidential system details.</p>
-        <a class="email" href="mailto:info@adversyl.com"><svg class="icon" aria-hidden="true"><use href="#mailIcon"/></svg> info@adversyl.com</a>
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-layout">
+      <div class="contact-intro">
+        <svg class="contact-art" viewBox="0 0 1440 620" fill="none" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="signal-line">
+              <stop stop-color="#229bff"/>
+              <stop offset=".14" stop-color="#45c6ff"/>
+              <stop offset=".31" stop-color="#2bead8"/>
+              <stop offset=".43" stop-color="#83ffef"/>
+              <stop offset=".62" stop-color="#398cde"/>
+              <stop offset="1" stop-color="#2beedb"/>
+            </linearGradient>
+            <radialGradient id="signal-flare">
+              <stop stop-color="#f3fffc"/>
+              <stop offset=".09" stop-color="#7afffb"/>
+              <stop offset=".23" stop-color="#10efdf" stop-opacity=".56"/>
+              <stop offset="1" stop-color="#00b3c4" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="signal-haze">
+              <stop stop-color="#14d3c9" stop-opacity=".2"/>
+              <stop offset="1" stop-color="#06aeff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="497" cy="534" rx="548" ry="106" transform="rotate(-12 497 534)" fill="url(#signal-haze)"/>
+          <ellipse cx="90" cy="555" rx="395" ry="145" fill="url(#signal-haze)" opacity=".6"/>
+          <path d="M-60 505C166 220 354 763 640 395S1020 503 1520 106" stroke="url(#signal-line)" stroke-width="1" opacity="0.19" stroke-dasharray="1 5"/>
+          <path d="M-60 509C166 232 354 761 640 398S1020 509 1520 114" stroke="url(#signal-line)" stroke-width="1" opacity="0.19" stroke-dasharray="1 5"/>
+          <path d="M-60 513C166 244 354 759 640 401S1020 515 1520 122" stroke="url(#signal-line)" stroke-width="1" opacity="0.18" stroke-dasharray="1 5"/>
+          <path d="M-60 517C166 256 354 757 640 404S1020 521 1520 130" stroke="url(#signal-line)" stroke-width="1" opacity="0.18" stroke-dasharray="1 5"/>
+          <path d="M-60 521C166 268 354 755 640 407S1020 527 1520 138" stroke="url(#signal-line)" stroke-width="1" opacity="0.17" stroke-dasharray="1 5"/>
+          <path d="M-60 525C166 280 354 753 640 410S1020 533 1520 146" stroke="url(#signal-line)" stroke-width="1" opacity="0.17" stroke-dasharray="1 5"/>
+          <path d="M-60 529C166 292 354 751 640 413S1020 539 1520 154" stroke="url(#signal-line)" stroke-width="1" opacity="0.17" stroke-dasharray="1 5"/>
+          <path d="M-60 533C166 304 354 749 640 416S1020 545 1520 162" stroke="url(#signal-line)" stroke-width="1" opacity="0.16" stroke-dasharray="1 5"/>
+          <path d="M-60 537C166 316 354 747 640 419S1020 551 1520 170" stroke="url(#signal-line)" stroke-width="1" opacity="0.16" stroke-dasharray="1 5"/>
+          <path d="M-60 541C166 328 354 745 640 422S1020 557 1520 178" stroke="url(#signal-line)" stroke-width="1" opacity="0.15" stroke-dasharray="1 5"/>
+          <path d="M-60 545C166 340 354 743 640 425S1020 563 1520 186" stroke="url(#signal-line)" stroke-width="1" opacity="0.15" stroke-dasharray="1 5"/>
+          <path d="M-60 549C166 352 354 741 640 428S1020 569 1520 194" stroke="url(#signal-line)" stroke-width="1" opacity="0.15" stroke-dasharray="1 5"/>
+          <path d="M-60 553C166 364 354 739 640 431S1020 575 1520 202" stroke="url(#signal-line)" stroke-width="1" opacity="0.14" stroke-dasharray="1 5"/>
+          <path d="M-60 557C166 376 354 737 640 434S1020 581 1520 210" stroke="url(#signal-line)" stroke-width="1" opacity="0.14" stroke-dasharray="1 5"/>
+          <path d="M-60 561C166 388 354 735 640 437S1020 587 1520 218" stroke="url(#signal-line)" stroke-width="1" opacity="0.13" stroke-dasharray="1 5"/>
+          <path d="M-60 565C166 400 354 733 640 440S1020 593 1520 226" stroke="url(#signal-line)" stroke-width="1" opacity="0.13" stroke-dasharray="1 5"/>
+          <path d="M-60 569C166 412 354 731 640 443S1020 599 1520 234" stroke="url(#signal-line)" stroke-width="1" opacity="0.13" stroke-dasharray="1 5"/>
+          <path d="M-60 573C166 424 354 729 640 446S1020 605 1520 242" stroke="url(#signal-line)" stroke-width="1" opacity="0.12" stroke-dasharray="1 5"/>
+          <path d="M-60 577C166 436 354 727 640 449S1020 611 1520 250" stroke="url(#signal-line)" stroke-width="1" opacity="0.12" stroke-dasharray="1 5"/>
+          <path d="M-60 581C166 448 354 725 640 452S1020 617 1520 258" stroke="url(#signal-line)" stroke-width="1" opacity="0.11" stroke-dasharray="1 5"/>
+          <path d="M-60 585C166 460 354 723 640 455S1020 623 1520 266" stroke="url(#signal-line)" stroke-width="1" opacity="0.11" stroke-dasharray="1 5"/>
+          <path d="M-60 589C166 472 354 721 640 458S1020 629 1520 274" stroke="url(#signal-line)" stroke-width="1" opacity="0.11" stroke-dasharray="1 5"/>
+          <path d="M-60 593C166 484 354 719 640 461S1020 635 1520 282" stroke="url(#signal-line)" stroke-width="1" opacity="0.10" stroke-dasharray="1 5"/>
+          <path d="M-60 597C166 496 354 717 640 464S1020 641 1520 290" stroke="url(#signal-line)" stroke-width="1" opacity="0.10" stroke-dasharray="1 5"/>
+          <path d="M-60 683C228 398 324 860 549 603S905 -159 1204 544Q1380 506 1526 531" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.17" />
+          <path d="M-60 676C228 403 324 855 549 599S905 -152 1204 540Q1380 506 1526 523" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.18" />
+          <path d="M-60 669C228 408 324 850 549 595S905 -145 1204 536Q1380 506 1526 515" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.19" />
+          <path d="M-60 662C228 413 324 845 549 591S905 -138 1204 532Q1380 506 1526 507" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.19" />
+          <path d="M-60 655C228 418 324 840 549 587S905 -131 1204 528Q1380 506 1526 499" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.19" />
+          <path d="M-60 648C228 423 324 835 549 583S905 -124 1204 524Q1380 506 1526 491" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.19" />
+          <path d="M-60 641C228 428 324 830 549 579S905 -117 1204 520Q1380 506 1526 483" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.19" />
+          <path d="M-60 634C228 433 324 825 549 575S905 -110 1204 516Q1380 506 1526 475" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.18" />
+          <path d="M-60 627C228 438 324 820 549 571S905 -103 1204 512Q1380 506 1526 467" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.17" />
+          <path d="M-60 620C228 443 324 815 549 567S905 -96 1204 508Q1380 506 1526 459" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.16" />
+          <path d="M-60 613C228 448 324 810 549 563S905 -89 1204 504Q1380 506 1526 451" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.15" />
+          <path d="M-60 606C228 453 324 805 549 559S905 -82 1204 500Q1380 506 1526 443" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.13" />
+          <path d="M-60 599C228 458 324 800 549 555S905 -75 1204 496Q1380 506 1526 435" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.12" />
+          <path d="M-60 592C228 463 324 795 549 551S905 -68 1204 492Q1380 506 1526 427" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.11" />
+          <path d="M-60 585C228 468 324 790 549 547S905 -61 1204 488Q1380 506 1526 419" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.09" />
+          <path d="M-60 578C228 473 324 785 549 543S905 -54 1204 484Q1380 506 1526 411" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.08" />
+          <path d="M-60 571C228 478 324 780 549 539S905 -47 1204 480Q1380 506 1526 403" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.08" />
+          <path d="M-60 564C228 483 324 775 549 535S905 -40 1204 476Q1380 506 1526 395" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.07" />
+          <path d="M-60 557C228 488 324 770 549 531S905 -33 1204 472Q1380 506 1526 387" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.07" />
+          <path d="M-60 550C228 493 324 765 549 527S905 -26 1204 468Q1380 506 1526 379" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.07" />
+          <path d="M-60 543C228 498 324 760 549 523S905 -19 1204 464Q1380 506 1526 371" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.07" />
+          <path d="M-60 536C228 503 324 755 549 519S905 -12 1204 460Q1380 506 1526 363" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.07" />
+          <path d="M-60 529C228 508 324 750 549 515S905 -5 1204 456Q1380 506 1526 355" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.08" />
+          <path d="M-60 522C228 513 324 745 549 511S905 2 1204 452Q1380 506 1526 347" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.09" />
+          <path d="M-60 515C228 518 324 740 549 507S905 9 1204 448Q1380 506 1526 339" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.11" />
+          <path d="M-60 508C228 523 324 735 549 503S905 16 1204 444Q1380 506 1526 331" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.12" />
+          <path d="M-60 501C228 528 324 730 549 499S905 23 1204 440Q1380 506 1526 323" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.14" />
+          <path d="M-60 494C228 533 324 725 549 495S905 30 1204 436Q1380 506 1526 315" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.16" />
+          <path d="M-60 487C228 538 324 720 549 491S905 37 1204 432Q1380 506 1526 307" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.18" />
+          <path d="M-60 480C228 543 324 715 549 487S905 44 1204 428Q1380 506 1526 299" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.20" />
+          <path d="M-60 473C228 548 324 710 549 483S905 51 1204 424Q1380 506 1526 291" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.23" />
+          <path d="M-60 466C228 553 324 705 549 479S905 58 1204 420Q1380 506 1526 283" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.25" />
+          <path d="M-60 459C228 558 324 700 549 475S905 65 1204 416Q1380 506 1526 275" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.27" />
+          <path d="M-60 452C228 563 324 695 549 471S905 72 1204 412Q1380 506 1526 267" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.29" />
+          <path d="M-60 445C228 568 324 690 549 467S905 79 1204 408Q1380 506 1526 259" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.31" />
+          <path d="M-60 438C228 573 324 685 549 463S905 86 1204 404Q1380 506 1526 251" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.33" />
+          <path d="M-60 431C228 578 324 680 549 459S905 93 1204 400Q1380 506 1526 243" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.35" />
+          <path d="M-60 424C228 583 324 675 549 455S905 100 1204 396Q1380 506 1526 235" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.37" />
+          <path d="M-60 417C228 588 324 670 549 451S905 107 1204 392Q1380 506 1526 227" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.39" />
+          <path d="M-60 410C228 593 324 665 549 447S905 114 1204 388Q1380 506 1526 219" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.42" />
+          <path d="M-60 403C228 598 324 660 549 443S905 121 1204 384Q1380 506 1526 211" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.44" />
+          <path d="M-60 396C228 603 324 655 549 439S905 128 1204 380Q1380 506 1526 203" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.47" />
+          <path d="M-60 389C228 608 324 650 549 435S905 135 1204 376Q1380 506 1526 195" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.51" />
+          <path d="M-60 382C228 613 324 645 549 431S905 142 1204 372Q1380 506 1526 187" stroke="url(#signal-line)" stroke-width="0.7" opacity="0.55" />
+          <path d="M-70 606Q93 406 289 517T633 532C845 194 1243 285 1480 438" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.27" stroke-dasharray="1 4"/>
+          <path d="M-70 614Q93 410 289 521T633 527C845 205 1243 288 1480 442" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.26" stroke-dasharray="1 4"/>
+          <path d="M-70 622Q93 414 289 525T633 522C845 216 1243 291 1480 446" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.26" stroke-dasharray="1 4"/>
+          <path d="M-70 630Q93 418 289 529T633 517C845 227 1243 294 1480 450" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.25" stroke-dasharray="1 4"/>
+          <path d="M-70 638Q93 422 289 533T633 512C845 238 1243 297 1480 454" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.24" stroke-dasharray="1 4"/>
+          <path d="M-70 646Q93 426 289 537T633 507C845 249 1243 300 1480 458" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.24" stroke-dasharray="1 4"/>
+          <path d="M-70 654Q93 430 289 541T633 502C845 260 1243 303 1480 462" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.23" stroke-dasharray="1 4"/>
+          <path d="M-70 662Q93 434 289 545T633 497C845 271 1243 306 1480 466" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.23" stroke-dasharray="1 4"/>
+          <path d="M-70 670Q93 438 289 549T633 492C845 282 1243 309 1480 470" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.22" stroke-dasharray="1 4"/>
+          <path d="M-70 678Q93 442 289 553T633 487C845 293 1243 312 1480 474" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.21" stroke-dasharray="1 4"/>
+          <path d="M-70 686Q93 446 289 557T633 482C845 304 1243 315 1480 478" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.21" stroke-dasharray="1 4"/>
+          <path d="M-70 694Q93 450 289 561T633 477C845 315 1243 318 1480 482" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.20" stroke-dasharray="1 4"/>
+          <path d="M-70 702Q93 454 289 565T633 472C845 326 1243 321 1480 486" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.19" stroke-dasharray="1 4"/>
+          <path d="M-70 710Q93 458 289 569T633 467C845 337 1243 324 1480 490" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.19" stroke-dasharray="1 4"/>
+          <path d="M-70 718Q93 462 289 573T633 462C845 348 1243 327 1480 494" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.18" stroke-dasharray="1 4"/>
+          <path d="M-70 726Q93 466 289 577T633 457C845 359 1243 330 1480 498" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.17" stroke-dasharray="1 4"/>
+          <path d="M-70 734Q93 470 289 581T633 452C845 370 1243 333 1480 502" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.17" stroke-dasharray="1 4"/>
+          <path d="M-70 742Q93 474 289 585T633 447C845 381 1243 336 1480 506" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.16" stroke-dasharray="1 4"/>
+          <path d="M-70 750Q93 478 289 589T633 442C845 392 1243 339 1480 510" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.16" stroke-dasharray="1 4"/>
+          <path d="M-70 758Q93 482 289 593T633 437C845 403 1243 342 1480 514" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.15" stroke-dasharray="1 4"/>
+          <path d="M-70 766Q93 486 289 597T633 432C845 414 1243 345 1480 518" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.14" stroke-dasharray="1 4"/>
+          <path d="M-70 774Q93 490 289 601T633 427C845 425 1243 348 1480 522" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.14" stroke-dasharray="1 4"/>
+          <path d="M-70 782Q93 494 289 605T633 422C845 436 1243 351 1480 526" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.13" stroke-dasharray="1 4"/>
+          <path d="M-70 790Q93 498 289 609T633 417C845 447 1243 354 1480 530" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.12" stroke-dasharray="1 4"/>
+          <path d="M-70 798Q93 502 289 613T633 412C845 458 1243 357 1480 534" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.12" stroke-dasharray="1 4"/>
+          <path d="M-70 806Q93 506 289 617T633 407C845 469 1243 360 1480 538" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.11" stroke-dasharray="1 4"/>
+          <path d="M-70 814Q93 510 289 621T633 402C845 480 1243 363 1480 542" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.11" stroke-dasharray="1 4"/>
+          <path d="M-70 822Q93 514 289 625T633 397C845 491 1243 366 1480 546" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.10" stroke-dasharray="1 4"/>
+          <path d="M-70 830Q93 518 289 629T633 392C845 502 1243 369 1480 550" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.09" stroke-dasharray="1 4"/>
+          <path d="M-70 838Q93 522 289 633T633 387C845 513 1243 372 1480 554" stroke="url(#signal-line)" stroke-width="1.2" opacity="0.09" stroke-dasharray="1 4"/>
+          <path d="M-60 382C228 613 324 645 549 431S905 142 1204 372Q1380 506 1526 187" stroke="url(#signal-line)" stroke-width="1.25" opacity="0.60" />
+          <path d="M-60 382C228 613 324 645 549 431S905 142 1204 372Q1380 506 1526 187" stroke="url(#signal-line)" stroke-width="5" opacity="0.09" />
+          <circle cx="34.5" cy="455.4" r="14" fill="url(#signal-flare)"/>
+          <circle cx="137.6" cy="533.3" r="15" fill="url(#signal-flare)"/>
+          <circle cx="299.6" cy="600.7" r="12" fill="url(#signal-flare)"/>
+          <circle cx="399.4" cy="546.1" r="17" fill="url(#signal-flare)"/>
+          <circle cx="513.0" cy="480.4" r="18" fill="url(#signal-flare)"/>
+          <circle cx="158" cy="495" r="0.5" fill="#79efe9" opacity="0.38"/>
+          <circle cx="296" cy="667" r="0.5" fill="#79efe9" opacity="0.45"/>
+          <circle cx="368" cy="542" r="1.4" fill="#79efe9" opacity="0.65"/>
+          <circle cx="268" cy="526" r="1.6" fill="#79efe9" opacity="0.14"/>
+          <circle cx="656" cy="435" r="1.5" fill="#79efe9" opacity="0.24"/>
+          <circle cx="317" cy="546" r="1.2" fill="#79efe9" opacity="0.59"/>
+          <circle cx="381" cy="494" r="1.5" fill="#79efe9" opacity="0.34"/>
+          <circle cx="397" cy="601" r="0.8" fill="#79efe9" opacity="0.28"/>
+          <circle cx="286" cy="494" r="1.6" fill="#79efe9" opacity="0.64"/>
+          <circle cx="560" cy="455" r="0.5" fill="#79efe9" opacity="0.31"/>
+          <circle cx="721" cy="461" r="1.5" fill="#79efe9" opacity="0.45"/>
+          <circle cx="423" cy="580" r="1.2" fill="#79efe9" opacity="0.40"/>
+          <circle cx="165" cy="531" r="0.8" fill="#79efe9" opacity="0.64"/>
+          <circle cx="44" cy="492" r="0.5" fill="#79efe9" opacity="0.52"/>
+          <circle cx="287" cy="604" r="1.1" fill="#79efe9" opacity="0.42"/>
+          <circle cx="351" cy="509" r="1.7" fill="#79efe9" opacity="0.25"/>
+          <circle cx="422" cy="523" r="1.2" fill="#79efe9" opacity="0.40"/>
+          <circle cx="188" cy="563" r="1.0" fill="#79efe9" opacity="0.50"/>
+          <circle cx="649" cy="587" r="0.7" fill="#79efe9" opacity="0.33"/>
+          <circle cx="63" cy="653" r="0.7" fill="#79efe9" opacity="0.61"/>
+          <circle cx="630" cy="423" r="0.6" fill="#79efe9" opacity="0.72"/>
+          <circle cx="297" cy="589" r="0.5" fill="#79efe9" opacity="0.35"/>
+          <circle cx="84" cy="545" r="1.4" fill="#79efe9" opacity="0.73"/>
+          <circle cx="18" cy="554" r="0.8" fill="#79efe9" opacity="0.74"/>
+          <circle cx="667" cy="512" r="1.5" fill="#79efe9" opacity="0.68"/>
+          <circle cx="696" cy="341" r="0.8" fill="#79efe9" opacity="0.24"/>
+          <circle cx="454" cy="546" r="0.6" fill="#79efe9" opacity="0.36"/>
+          <circle cx="162" cy="556" r="1.2" fill="#79efe9" opacity="0.35"/>
+          <circle cx="465" cy="515" r="0.9" fill="#79efe9" opacity="0.63"/>
+          <circle cx="297" cy="618" r="0.6" fill="#79efe9" opacity="0.75"/>
+          <circle cx="434" cy="525" r="0.6" fill="#79efe9" opacity="0.16"/>
+          <circle cx="754" cy="388" r="1.2" fill="#79efe9" opacity="0.74"/>
+          <circle cx="621" cy="322" r="1.1" fill="#79efe9" opacity="0.49"/>
+          <circle cx="329" cy="481" r="0.6" fill="#79efe9" opacity="0.46"/>
+          <circle cx="419" cy="638" r="1.7" fill="#79efe9" opacity="0.43"/>
+          <circle cx="247" cy="584" r="1.0" fill="#79efe9" opacity="0.14"/>
+          <circle cx="431" cy="585" r="0.8" fill="#79efe9" opacity="0.69"/>
+          <circle cx="220" cy="599" r="0.7" fill="#79efe9" opacity="0.14"/>
+          <circle cx="259" cy="534" r="1.1" fill="#79efe9" opacity="0.61"/>
+          <circle cx="427" cy="538" r="0.6" fill="#79efe9" opacity="0.15"/>
+          <circle cx="322" cy="616" r="0.6" fill="#79efe9" opacity="0.48"/>
+          <circle cx="668" cy="636" r="1.5" fill="#79efe9" opacity="0.58"/>
+          <circle cx="41" cy="598" r="0.9" fill="#79efe9" opacity="0.40"/>
+          <circle cx="586" cy="386" r="0.9" fill="#79efe9" opacity="0.54"/>
+          <circle cx="657" cy="463" r="1.5" fill="#79efe9" opacity="0.46"/>
+          <circle cx="670" cy="653" r="1.5" fill="#79efe9" opacity="0.34"/>
+          <circle cx="401" cy="599" r="0.5" fill="#79efe9" opacity="0.74"/>
+          <circle cx="642" cy="644" r="0.7" fill="#79efe9" opacity="0.37"/>
+          <circle cx="634" cy="367" r="1.4" fill="#79efe9" opacity="0.29"/>
+          <circle cx="61" cy="514" r="1.3" fill="#79efe9" opacity="0.42"/>
+          <circle cx="483" cy="663" r="1.0" fill="#79efe9" opacity="0.37"/>
+          <circle cx="3" cy="526" r="1.6" fill="#79efe9" opacity="0.13"/>
+          <circle cx="263" cy="501" r="0.9" fill="#79efe9" opacity="0.61"/>
+          <circle cx="390" cy="528" r="1.1" fill="#79efe9" opacity="0.68"/>
+          <circle cx="206" cy="513" r="1.3" fill="#79efe9" opacity="0.33"/>
+          <circle cx="575" cy="543" r="1.6" fill="#79efe9" opacity="0.40"/>
+          <circle cx="80" cy="480" r="1.3" fill="#79efe9" opacity="0.19"/>
+          <circle cx="574" cy="433" r="1.2" fill="#79efe9" opacity="0.21"/>
+          <circle cx="371" cy="492" r="1.4" fill="#79efe9" opacity="0.45"/>
+          <circle cx="10" cy="548" r="1.5" fill="#79efe9" opacity="0.65"/>
+          <circle cx="87" cy="611" r="1.0" fill="#79efe9" opacity="0.25"/>
+          <circle cx="318" cy="571" r="0.7" fill="#79efe9" opacity="0.43"/>
+          <circle cx="409" cy="496" r="0.5" fill="#79efe9" opacity="0.71"/>
+          <circle cx="374" cy="603" r="1.7" fill="#79efe9" opacity="0.39"/>
+          <circle cx="728" cy="529" r="0.5" fill="#79efe9" opacity="0.68"/>
+          <circle cx="200" cy="635" r="0.8" fill="#79efe9" opacity="0.66"/>
+          <circle cx="432" cy="502" r="1.4" fill="#79efe9" opacity="0.23"/>
+          <circle cx="166" cy="517" r="1.3" fill="#79efe9" opacity="0.33"/>
+          <circle cx="346" cy="538" r="1.1" fill="#79efe9" opacity="0.70"/>
+          <circle cx="727" cy="388" r="0.5" fill="#79efe9" opacity="0.32"/>
+          <circle cx="558" cy="358" r="1.1" fill="#79efe9" opacity="0.58"/>
+          <circle cx="495" cy="606" r="0.5" fill="#79efe9" opacity="0.28"/>
+          <circle cx="300" cy="563" r="0.7" fill="#79efe9" opacity="0.24"/>
+          <circle cx="641" cy="302" r="1.3" fill="#79efe9" opacity="0.51"/>
+          <circle cx="320" cy="611" r="1.6" fill="#79efe9" opacity="0.42"/>
+          <circle cx="581" cy="458" r="1.6" fill="#79efe9" opacity="0.44"/>
+          <circle cx="451" cy="628" r="1.2" fill="#79efe9" opacity="0.37"/>
+          <circle cx="257" cy="669" r="1.2" fill="#79efe9" opacity="0.75"/>
+          <circle cx="348" cy="506" r="1.0" fill="#79efe9" opacity="0.51"/>
+          <circle cx="691" cy="620" r="0.7" fill="#79efe9" opacity="0.70"/>
+          <circle cx="380" cy="522" r="1.2" fill="#79efe9" opacity="0.34"/>
+          <circle cx="635" cy="349" r="0.5" fill="#79efe9" opacity="0.53"/>
+          <circle cx="183" cy="556" r="1.3" fill="#79efe9" opacity="0.33"/>
+          <circle cx="307" cy="477" r="1.2" fill="#79efe9" opacity="0.46"/>
+          <circle cx="90" cy="563" r="1.5" fill="#79efe9" opacity="0.73"/>
+          <circle cx="162" cy="518" r="1.2" fill="#79efe9" opacity="0.44"/>
+          <circle cx="587" cy="341" r="1.4" fill="#79efe9" opacity="0.74"/>
+          <circle cx="119" cy="516" r="1.3" fill="#79efe9" opacity="0.55"/>
+          <circle cx="227" cy="630" r="1.4" fill="#79efe9" opacity="0.54"/>
+          <circle cx="704" cy="509" r="1.6" fill="#79efe9" opacity="0.27"/>
+          <circle cx="501" cy="652" r="0.7" fill="#79efe9" opacity="0.36"/>
+          <circle cx="334" cy="609" r="1.2" fill="#79efe9" opacity="0.76"/>
+          <circle cx="409" cy="601" r="1.0" fill="#79efe9" opacity="0.64"/>
+          <circle cx="290" cy="584" r="1.0" fill="#79efe9" opacity="0.13"/>
+          <circle cx="188" cy="610" r="1.0" fill="#79efe9" opacity="0.48"/>
+          <circle cx="373" cy="575" r="1.6" fill="#79efe9" opacity="0.52"/>
+          <circle cx="159" cy="602" r="0.5" fill="#79efe9" opacity="0.74"/>
+          <circle cx="645" cy="479" r="1.2" fill="#79efe9" opacity="0.32"/>
+          <circle cx="93" cy="665" r="0.8" fill="#79efe9" opacity="0.26"/>
+          <circle cx="488" cy="626" r="1.4" fill="#79efe9" opacity="0.22"/>
+          <circle cx="244" cy="489" r="0.8" fill="#79efe9" opacity="0.73"/>
+          <circle cx="167" cy="573" r="1.4" fill="#79efe9" opacity="0.56"/>
+          <circle cx="560" cy="667" r="1.6" fill="#79efe9" opacity="0.29"/>
+          <circle cx="536" cy="534" r="0.6" fill="#79efe9" opacity="0.18"/>
+          <circle cx="32" cy="553" r="0.6" fill="#79efe9" opacity="0.29"/>
+          <circle cx="658" cy="449" r="1.2" fill="#79efe9" opacity="0.52"/>
+          <circle cx="176" cy="659" r="0.6" fill="#79efe9" opacity="0.39"/>
+          <circle cx="133" cy="653" r="1.3" fill="#79efe9" opacity="0.48"/>
+          <circle cx="710" cy="303" r="1.4" fill="#79efe9" opacity="0.47"/>
+          <circle cx="514" cy="577" r="0.6" fill="#79efe9" opacity="0.66"/>
+          <circle cx="495" cy="601" r="0.5" fill="#79efe9" opacity="0.23"/>
+          <circle cx="262" cy="603" r="0.9" fill="#79efe9" opacity="0.56"/>
+          <circle cx="410" cy="556" r="0.7" fill="#79efe9" opacity="0.16"/>
+          <circle cx="28" cy="543" r="1.5" fill="#79efe9" opacity="0.13"/>
+          <circle cx="156" cy="493" r="0.6" fill="#79efe9" opacity="0.66"/>
+          <circle cx="15" cy="531" r="0.7" fill="#79efe9" opacity="0.13"/>
+          <circle cx="735" cy="574" r="0.7" fill="#79efe9" opacity="0.65"/>
+          <circle cx="749" cy="663" r="1.5" fill="#79efe9" opacity="0.56"/>
+          <circle cx="714" cy="496" r="0.9" fill="#79efe9" opacity="0.23"/>
+          <circle cx="543" cy="602" r="0.7" fill="#79efe9" opacity="0.42"/>
+          <circle cx="365" cy="550" r="1.6" fill="#79efe9" opacity="0.65"/>
+          <circle cx="423" cy="625" r="1.4" fill="#79efe9" opacity="0.65"/>
+          <circle cx="217" cy="537" r="1.2" fill="#79efe9" opacity="0.63"/>
+          <circle cx="605" cy="459" r="1.4" fill="#79efe9" opacity="0.43"/>
+          <circle cx="347" cy="493" r="1.6" fill="#79efe9" opacity="0.69"/>
+          <circle cx="106" cy="640" r="1.7" fill="#79efe9" opacity="0.14"/>
+          <circle cx="330" cy="606" r="1.0" fill="#79efe9" opacity="0.73"/>
+          <circle cx="83" cy="517" r="1.3" fill="#79efe9" opacity="0.44"/>
+          <circle cx="558" cy="608" r="1.3" fill="#79efe9" opacity="0.14"/>
+          <circle cx="692" cy="338" r="0.9" fill="#79efe9" opacity="0.51"/>
+          <circle cx="141" cy="650" r="0.8" fill="#79efe9" opacity="0.44"/>
+          <circle cx="521" cy="472" r="0.5" fill="#79efe9" opacity="0.26"/>
+          <circle cx="280" cy="631" r="1.6" fill="#79efe9" opacity="0.69"/>
+          <circle cx="35" cy="474" r="1.0" fill="#79efe9" opacity="0.21"/>
+          <circle cx="368" cy="535" r="1.6" fill="#79efe9" opacity="0.60"/>
+          <circle cx="305" cy="571" r="1.2" fill="#79efe9" opacity="0.38"/>
+          <circle cx="177" cy="577" r="1.1" fill="#79efe9" opacity="0.16"/>
+          <circle cx="522" cy="602" r="0.8" fill="#79efe9" opacity="0.56"/>
+          <circle cx="212" cy="652" r="1.3" fill="#79efe9" opacity="0.33"/>
+          <circle cx="219" cy="476" r="1.0" fill="#79efe9" opacity="0.40"/>
+          <circle cx="282" cy="556" r="1.4" fill="#79efe9" opacity="0.38"/>
+          <circle cx="642" cy="511" r="0.9" fill="#79efe9" opacity="0.52"/>
+          <circle cx="262" cy="543" r="1.1" fill="#79efe9" opacity="0.14"/>
+          <circle cx="269" cy="627" r="0.8" fill="#79efe9" opacity="0.71"/>
+          <circle cx="135" cy="628" r="1.4" fill="#79efe9" opacity="0.18"/>
+          <circle cx="169" cy="630" r="0.6" fill="#79efe9" opacity="0.26"/>
+          <circle cx="259" cy="643" r="0.7" fill="#79efe9" opacity="0.53"/>
+          <circle cx="116" cy="637" r="0.9" fill="#79efe9" opacity="0.41"/>
+          <circle cx="208" cy="514" r="0.6" fill="#79efe9" opacity="0.45"/>
+          <circle cx="97" cy="501" r="1.4" fill="#79efe9" opacity="0.32"/>
+        </svg>
+        <div class="eyebrow">Get in touch</div>
+        <h2 id="contact-title">Let’s talk about <span>your security.</span></h2>
+        <p>Whether you’re planning a security test or preparing for an audit, we’ll help you define the scope and next steps.</p>
+        <a class="email" href="mailto:info@adversyl.com">
+          <span class="mail-badge"><svg class="icon" aria-hidden="true"><use href="#mailIcon"/></svg></span>
+          <span><small>Email our team</small>info@adversyl.com <svg class="icon" aria-hidden="true"><use href="#up"/></svg></span>
+        </a>
       </div>
-      <form id="request">
-        <label>Work email<input type="email" name="email" autocomplete="email" placeholder="you@company.com" required maxlength="200"></label>
-        <label>Service<select id="choice" name="service"><option>Help me choose</option>
-          <option>Combined security testing and GRC</option>
-          <optgroup id="vapt-options" label="Risk &amp; Resilience Services — VAPT"></optgroup>
-          <optgroup id="grc-options" label="Governance, Risk &amp; Compliance — GRC"></optgroup></select></label>
-        <label>Scope and timing<textarea name="scope" maxlength="800" rows="3" placeholder="For example, we need a portal security test and help preparing for a SOC 2 review." required></textarea></label>
-        <div class="request-actions"><button class="btn" type="submit">Prepare email <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button><button type="button" class="copy" id="copy">Copy request</button></div>
-        <small id="feedback" role="status">Review and send your request in your email app.</small>
-        <label id="manual" hidden>Copy this text into an email to info@adversyl.com<textarea readonly></textarea></label>
+      <form id="request" aria-labelledby="request-title">
+        <h3 id="request-title">Request a consultation</h3>
+        <div class="contact-fields">
+          <label for="request-email">Work email
+            <input id="request-email" type="email" name="email" autocomplete="email" placeholder="you@company.com" required maxlength="200">
+          </label>
+          <label for="choice">Service of interest
+            <span class="service-choice">
+              <select id="choice" name="service">
+                <option>Help me choose</option>
+                <option>Combined security testing and GRC</option>
+                <optgroup id="vapt-options" label="Risk &amp; Resilience Services — VAPT"></optgroup>
+                <optgroup id="grc-options" label="Governance, Risk &amp; Compliance — GRC"></optgroup>
+              </select>
+              <span id="service-value" aria-hidden="true" hidden></span>
+              <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+            </span>
+          </label>
+        </div>
+        <div class="contact-message">
+          <div class="message-heading">
+            <label for="scope">Project details</label>
+            <span id="scope-count" aria-hidden="true">0 / 800</span>
+          </div>
+          <textarea id="scope" name="scope" maxlength="800" rows="3" placeholder="What should we review, and when?" aria-describedby="scope-help" required></textarea>
+          <small id="scope-help"><svg class="icon" aria-hidden="true"><use href="#contactLock"/></svg> Please leave out passwords and sensitive information.</small>
+        </div>
+        <div class="request-actions">
+          <button class="btn" type="submit" aria-describedby="feedback">Open email draft <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button>
+          <button type="button" class="copy" id="copy"><svg class="icon" aria-hidden="true"><use href="#contactCopy"/></svg> Copy request</button>
+        </div>
+        <small id="feedback" role="status">You’ll review and send the draft in your email app.</small>
+        <label id="manual" hidden>Copy this request into an email to info@adversyl.com
+          <textarea readonly rows="4"></textarea>
+        </label>
       </form>
     </div>
   </section>
+
 </main>
 <footer><div class="wrap flex"><a href="#top" class="brand" aria-label="Adversyl home"><svg viewBox="0 0 44 42" class="mark" aria-hidden="true"><use href="#mark"/></svg>Adversyl</a><a href="#risk-resilience">Security testing</a><a href="#grc">GRC advisory</a><span>© 2026 Adversyl Security</span><a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></footer>
 
@@ -1829,29 +2222,50 @@ document.querySelectorAll('[data-faq-report]').forEach(link=>link.addEventListen
   if(!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey)selectProcess(link.dataset.faqReport);
 }));
 
-const form=$('#request'),feedback=$('#feedback'),manual=$('#manual');
-function clearFeedback(){manual.hidden=true;feedback.textContent='Review and send your request in your email app.'}
-form.oninput=clearFeedback;
+const form=$('#request'), feedback=$('#feedback'), manual=$('#manual');
+const scope=$('#scope'), serviceValue=$('#service-value'), scopeCount=$('#scope-count');
+const defaultFeedback=feedback.textContent;
+function clearFeedback(){
+  manual.hidden=true;
+  feedback.textContent=defaultFeedback;
+  serviceValue.textContent=choice.value;
+  serviceValue.hidden=false;
+  scopeCount.textContent=scope.value.length+' / '+scope.maxLength;
+  scope.setCustomValidity(scope.value && !scope.value.trim()?'Please add a brief description of your project.':'');
+}
+form.addEventListener('input',clearFeedback);
+choice.addEventListener('change',clearFeedback);
+window.addEventListener('pageshow',clearFeedback);
+clearFeedback();
 function requestText(){
   const data=new FormData(form);
   return 'Adversyl enquiry – '+data.get('service')+'\n\n'+data.get('scope').trim()+'\n\nContact: '+data.get('email');
 }
 form.onsubmit=e=>{
   e.preventDefault();
-  feedback.textContent='Send the draft in your email app. If it didn’t open, copy the request and email info@adversyl.com.';
+  manual.hidden=true;
+  feedback.textContent='If your email app didn’t open, copy the request and email info@adversyl.com.';
   location.href='mailto:info@adversyl.com?subject='+encodeURIComponent('Adversyl enquiry – '+choice.value)+'&body='+encodeURIComponent(requestText());
 };
 $('#copy').onclick=async()=>{
   if(!form.reportValidity())return;
+  const draft=requestText();
   try{
-    await navigator.clipboard.writeText(requestText());
+    await navigator.clipboard.writeText(draft);
+    if(draft!==requestText())return;
+    manual.hidden=true;
     feedback.textContent='Request copied. Paste it into an email to info@adversyl.com.';
   }catch{
+    if(draft!==requestText())return;
+    feedback.textContent='Automatic copying is unavailable. The text below is ready to copy.';
     manual.hidden=false;
     const area=manual.querySelector('textarea');
-    area.value=requestText();area.focus();area.select();
+    area.value=draft;
+    area.focus();
+    area.select();
   }
 };
+
 // Use the operating system pointer until an actual mouse moves in the page.
 const halo = document.getElementById('halo');
 const mouseMode = matchMedia('(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none)');
