@@ -968,6 +968,7 @@ footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width
 #enquiry-progress:empty{position:absolute}
 #feedback{color:#96391e;font-size:.98em;line-height:1.5;width:100%;font-weight:600}
 #feedback:not(:empty){background:#fff3e9;padding:.8em 1em;border:1px solid #ebcdb8;border-radius:.52em}
+#feedback.unconfirmed:not(:empty){background:#eef6fa;border-color:#cadfe9;color:#26475c}
 #feedback:empty{position:absolute}
 #request.submitted .request-body{visibility:hidden}
 .enquiry-success{display:grid;align-self:center;justify-items:center;text-align:center;padding:1em 0}
@@ -3688,6 +3689,16 @@ const touched=new Set();
 // On a static host the browser delivers the enquiry. A Node deployment routes
 // the same fields through the server, which validates them again before forwarding.
 const useRelay=form.getAttribute('action')==='/api/enquiry';
+// Start the provider connection when the visitor begins the form. No form values are sent here.
+if(!useRelay && location.protocol==='https:'){
+  form.addEventListener('focusin',()=>{
+    const link=document.createElement('link');
+    link.rel='preconnect';
+    link.crossOrigin='anonymous';
+    link.href=new URL(form.action).origin;
+    document.head.append(link);
+  },{once:true});
+}
 selectedInfo.onclick=()=>serviceLinks.get(choice.selectedOptions[0]?.dataset.service)?.();
 function fieldMessage(key,message){
   const control=enquiryFields[key], hint=document.getElementById(key+'-error');
@@ -3709,6 +3720,8 @@ function syncEnquiryFields(){
 }
 function clearFeedback(){
   feedback.textContent='';
+  feedback.classList.remove('unconfirmed');
+  if(!submitEnquiry.disabled)submitEnquiry.querySelector('span').textContent='Submit Enquiry';
   resultPanel.hidden=true;
   form.classList.remove('submitted');
   syncEnquiryFields();
@@ -3741,7 +3754,8 @@ $('#new-enquiry').onclick=()=>{
 function sending(active){
   form.setAttribute('aria-busy',String(active));
   requestInputs.forEach(input=>input.disabled=active);
-  submitEnquiry.querySelector('span').textContent=active?'Submitting…':'Submit Enquiry';
+  const label=feedback.classList.contains('unconfirmed')?'Resend enquiry':'Submit Enquiry';
+  submitEnquiry.querySelector('span').textContent=active?'Submitting…':label;
 }
 function buttonInView(){
   const bounds=submitEnquiry.getBoundingClientRect();
@@ -3756,6 +3770,7 @@ form.addEventListener('submit',async event=>{
   event.preventDefault();
   if(submitEnquiry.disabled || !resultPanel.hidden || form.elements._honey.value)return;
   feedback.textContent='';
+  feedback.classList.remove('unconfirmed');
   for(const key of Object.keys(enquiryFields))touched.add(key);
   const {ok,values,errors}=syncEnquiryFields();
   if(!ok){
@@ -3783,16 +3798,19 @@ form.addEventListener('submit',async event=>{
     body.set('_honey','');
   }
   const controller=new AbortController();
-  // Delivery can take more than 30 seconds. Never automatically retry an unconfirmed POST.
-  const timer=setTimeout(()=>controller.abort(),75000);
+  // An enquiry can arrive even when its receipt is delayed. Never retry it automatically.
+  const timer=setTimeout(()=>controller.abort(),130000);
   const slow=setTimeout(()=>{
-    progress.textContent='Still waiting for confirmation. Please keep this page open.';
+    progress.textContent='You can keep browsing this page while we wait for confirmation.';
     if(buttonInView())progress.scrollIntoView({block:'nearest'});
-  },10000);
+  },2000);
+  const delayed=setTimeout(()=>{
+    progress.textContent='Confirmation is taking longer than usual. Please don’t submit again.';
+  },25000);
   sending(true);
   try{
     const response=await fetch(endpoint,{
-      method:'POST',headers,body,credentials:'omit',
+      method:'POST',headers,body,credentials:'omit',keepalive:true,
       referrerPolicy:'strict-origin',redirect:'error',signal:controller.signal
     });
     if(response.status===429){
@@ -3821,10 +3839,12 @@ form.addEventListener('submit',async event=>{
     resultPanel.hidden=false;
     if(buttonInView())resultPanel.querySelector('h3').focus();
   }catch{
+    feedback.classList.add('unconfirmed');
     showEnquiryError(controller.signal.aborted
-      ? 'Confirmation timed out. Your enquiry may have reached us. Your details are still here if you need to follow up at info@adversyl.com.'
-      : 'We couldn’t confirm your submission. Your details are still in the form. You can contact us at info@adversyl.com.');
+      ? 'Confirmation timed out. Your enquiry may already be in our inbox. Please check with info@adversyl.com before resending.'
+      : 'We couldn’t confirm delivery. Your enquiry may have arrived. Please check with info@adversyl.com before resending.');
   }finally{
+    clearTimeout(delayed);
     clearTimeout(slow);
     clearTimeout(timer);
     progress.textContent='';

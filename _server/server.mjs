@@ -107,8 +107,8 @@ export function buildServer({origin='https://adversyl.com',lookup=resolveMx,send
     try{
       const reply=await send(target,{
         method:'POST',body,headers:{Accept:'application/json',Referer:site.href},
-        // Allow for slow provider responses while staying inside the browser's 75-second limit.
-        signal:AbortSignal.timeout(65000),redirect:'error',credentials:'omit'
+        // Leave the browser time for DNS, the response and network overhead.
+        signal:AbortSignal.timeout(120000),redirect:'error',credentials:'omit'
       });
       if(reply.status===429)return respond(res,429,'limit');
       const data=await reply.json();
