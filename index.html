@@ -964,6 +964,8 @@ footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width
   animation:enquiry-wait .8s linear infinite
 }
 @keyframes enquiry-wait{to{transform:rotate(360deg)}}
+#enquiry-progress{color:#29596a;font-size:.96em;line-height:1.5;text-align:center;text-wrap:balance}
+#enquiry-progress:empty{position:absolute}
 #feedback{color:#96391e;font-size:.98em;line-height:1.5;width:100%;font-weight:600}
 #feedback:not(:empty){background:#fff3e9;padding:.8em 1em;border:1px solid #ebcdb8;border-radius:.52em}
 #feedback:empty{position:absolute}
@@ -2471,6 +2473,7 @@ footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width
           <input type="text" class="request-trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="request-actions">
             <button class="btn" id="submit-enquiry" type="submit" disabled><span>Submit Enquiry</span> <svg class="icon" aria-hidden="true"><use href="#enquirySend"/></svg></button>
+            <p id="enquiry-progress" role="status"></p>
             <noscript>Enable JavaScript to submit this form or email info@adversyl.com directly.</noscript>
             <p id="feedback" role="alert"></p>
           </div>
@@ -3677,6 +3680,7 @@ function checkEnquiry(input){
 const form=$('#request'), feedback=$('#feedback'), submitEnquiry=$('#submit-enquiry');
 const scope=$('#scope'), serviceValue=$('#service-value'), scopeCount=$('#scope-count');
 const resultPanel=$('.enquiry-success');
+const progress=$('#enquiry-progress');
 const selectedInfo=$('#selected-info'), workEmail=$('#request-email');
 const requestInputs=[workEmail,choice,selectedInfo,scope,submitEnquiry];
 const enquiryFields={email:workEmail,service:choice,scope};
@@ -3744,6 +3748,7 @@ function buttonInView(){
   return bounds.top<innerHeight && bounds.bottom>0 && !document.querySelector('dialog[open]');
 }
 function showEnquiryError(message){
+  progress.textContent='';
   feedback.textContent=message;
   if(buttonInView())feedback.scrollIntoView({block:'nearest'});
 }
@@ -3778,7 +3783,12 @@ form.addEventListener('submit',async event=>{
     body.set('_honey','');
   }
   const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),20000);
+  // Delivery can take more than 30 seconds. Never automatically retry an unconfirmed POST.
+  const timer=setTimeout(()=>controller.abort(),75000);
+  const slow=setTimeout(()=>{
+    progress.textContent='Still waiting for confirmation. Please keep this page open.';
+    if(buttonInView())progress.scrollIntoView({block:'nearest'});
+  },10000);
   sending(true);
   try{
     const response=await fetch(endpoint,{
@@ -3811,9 +3821,13 @@ form.addEventListener('submit',async event=>{
     resultPanel.hidden=false;
     if(buttonInView())resultPanel.querySelector('h3').focus();
   }catch{
-    showEnquiryError('We couldn’t confirm your submission. Please try again or email info@adversyl.com. Your details are still in the form.');
+    showEnquiryError(controller.signal.aborted
+      ? 'Confirmation timed out. Your enquiry may have reached us. Your details are still here if you need to follow up at info@adversyl.com.'
+      : 'We couldn’t confirm your submission. Your details are still in the form. You can contact us at info@adversyl.com.');
   }finally{
+    clearTimeout(slow);
     clearTimeout(timer);
+    progress.textContent='';
     sending(false);
   }
 });
