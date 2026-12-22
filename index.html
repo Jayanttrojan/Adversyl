@@ -150,89 +150,128 @@ h2{font-size:clamp(35px,3.55vw,58px);letter-spacing:-.055em;line-height:1.12;fon
 .split{justify-content:space-between;gap:6%;align-items:end;margin-bottom:42px}
 .split p{color:var(--muted);max-width:380px;font-size:16px}
 
-/* Engagement overview */
+/* Service-specific engagement timeline */
 #approach{
+  --stage-size:clamp(123px,10.4vw,246px);
+  --track-space:clamp(20px,1.82vw,42px);
+  --marker:clamp(13px,1.02vw,23px);
   color-scheme:dark;
-  color:#f5faff;
-  background:radial-gradient(ellipse at 50% 20%,#0d2635,transparent 80%),#071522;
-  --stage-size:clamp(132px,10.6vw,188px);
-  --stage-gap:clamp(28px,3vw,64px);
-  padding-block:clamp(70px,5.4vw,105px);
+  color:#f6faff;
+  background:radial-gradient(ellipse at 55% -17%,#10334d,transparent 69%),#061524;
+  padding-block:clamp(56px,5.1vw,122px);
 }
-#approach .wrap{width:min(86%,max(1260px,70vw),1740px)}
-.process-head,.practice-picker,.practice-picker button,.handoff,.handoff-copy,.journey h3{display:flex;align-items:center}
-.process-head,.handoff{justify-content:space-between;gap:24px}
-.process-head{align-items:flex-end}
-#approach-title{font-size:clamp(36px,3.32vw,64px);line-height:1.15;letter-spacing:-.044em;margin-top:15px}
-#approach .eyebrow{color:#77efdc;font-size:clamp(12px,.8vw,16px)}
-.practice-picker{flex:none;background:#05101c;border:1px solid #35505f;padding:5px;gap:4px;border-radius:11px}
-.practice-picker button{justify-content:center;gap:10px;border-radius:7px;font-weight:700;font-size:clamp(14px,1vw,19px);padding:.92em 1.3em;line-height:1.22;color:#c8d8e2;transition:background .2s,color .2s}
-.practice-picker button:hover{background:#132f40;color:white}
-.practice-picker button[aria-pressed="true"]{background:#7ce9d7;color:#042629}
-.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;gap:var(--stage-gap);margin:clamp(44px,3.8vw,74px) 0;text-align:center}
-.journey li{position:relative}
-.stage-art{display:block;fill:none;width:var(--stage-size);margin:0 auto clamp(21px,1.45vw,30px);overflow:visible}
-.journey li:not(:last-child):before,.journey li:not(:last-child):after{content:"";position:absolute;top:calc(var(--stage-size) * .47)}
-.journey li:not(:last-child):before{left:calc(50% + var(--stage-size) * .56);width:calc(100% + var(--stage-gap) - var(--stage-size) * 1.12);height:1px;background:linear-gradient(90deg,#31556377,#579e9f)}
-.journey li:not(:last-child):after{width:7px;height:7px;border-right:1.5px solid #7acbc5;border-top:1.5px solid #7acbc5;right:calc(-50% - var(--stage-gap) + var(--stage-size) * .56);transform:translateY(-46%) rotate(45deg)}
-.journey h3{justify-content:center;gap:.5em;font-size:clamp(20px,1.5vw,30px);line-height:1.3;letter-spacing:-.028em}
-.journey h3 b{font-weight:725}
-.journey h3 span{color:#73e9d8;font:600 .68em var(--mono);letter-spacing:.015em}
-.journey p,.handoff-copy p{font-size:clamp(16px,1.1vw,21px);color:#c8d9e7;font-weight:500;line-height:1.68}
-.journey p{margin:13px auto 0;max-width:32ch;text-wrap:pretty}
-.handoff{border-radius:14px;border:1px solid #264551;background:linear-gradient(105deg,#11313e,#0d2232);padding:clamp(23px,1.8vw,36px) clamp(25px,2.3vw,46px)}
-.handoff-copy{gap:22px}
-.handoff-copy>.icon{width:clamp(30px,2.4vw,45px);height:auto;aspect-ratio:1;stroke-width:1.45;color:#70e9d9}
-.handoff h3{font-size:clamp(18px,1.23vw,25px);font-weight:700;letter-spacing:-.015em;line-height:1.4}
-.handoff-copy p{margin:5px 0 0;line-height:1.5;font-size:clamp(15px,1.03vw,20px)}
-.handoff .btn{font-size:clamp(14px,1vw,19px);min-height:48px;flex:none;padding:.95em 1.35em;border-color:#618091}
-.handoff .btn .icon{width:1.14em;height:1.14em}
-@media(max-width:1200px){
-  #approach .wrap{width:91%}
-  #approach{--stage-gap:24px}
-  .journey h3{font-size:1.78vw}
+#approach .eyebrow{color:var(--mint)}
+.process-head,.practice-picker,.practice-picker button,.handoff,#process-docs,#process-docs li{display:flex;align-items:center}
+.process-head{justify-content:space-between;align-items:flex-end;gap:24px}
+#approach-title{font-size:clamp(32px,3.1vw,76px);font-weight:710;letter-spacing:-.043em;line-height:1.15;margin-top:.36em}
+.practice-picker{flex:none;border:1px solid #3a546b;border-radius:.84em;background:#051423;gap:.3em;padding:.34em;font-size:clamp(14px,1.01vw,24px)}
+.practice-picker button{justify-content:center;gap:.62em;border-radius:.56em;font-weight:700;line-height:1.25;color:#c7d6e4;padding:.96em 1.19em;min-height:44px;transition:background .2s,color .2s}
+.practice-picker button:hover{background:#112c42;color:#fff}
+.practice-picker button[aria-pressed=true]{color:#032626;background:var(--mint)}
+.practice-picker .icon{width:1.3em;height:1.3em}
+.journey,#process-docs{list-style:none;padding:0}
+.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(28px,2.4vw,58px) 0 clamp(34px,3.18vw,80px);text-align:center}
+.journey li{isolation:isolate;position:relative}
+.stage-art{display:block;fill:none;width:var(--stage-size);margin:auto;overflow:visible;background:radial-gradient(ellipse at 50% 55%,#1a7f8524,transparent 69%)}
+.stage-copy{margin-top:var(--track-space);padding:var(--track-space) 4% 0;position:relative}
+.stage-copy:before,.stage-copy:after{content:"";position:absolute}
+.stage-copy:before{top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,#2f5a72,#4fabb3 50%,#2f5a72)}
+.journey li:first-child .stage-copy:before{background:linear-gradient(to right,transparent,#4fabb3 50%,#2f5a72)}
+.journey li:last-child .stage-copy:before{background:linear-gradient(to left,transparent,#4fabb3 50%,#2f5a72)}
+.stage-copy:after{
+  top:.5px;left:50%;transform:translate(-50%,-50%);width:var(--marker);height:var(--marker);
+  border-radius:50%;border:1px solid #4fc3bb;background:radial-gradient(circle,#83fff0 0 35%,#0a293a 39%);
+  box-shadow:0 0 0 4px #52d9d811,0 0 18px #19cfbd4d
 }
-@media(max-width:1000px){
-  #approach .wrap{width:89%}
-  .journey{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px var(--stage-gap)}
+.journey h3,.handoff h3{font-size:clamp(19px,1.49vw,34px);letter-spacing:-.028em;font-weight:715;line-height:1.3}
+.journey p{font-size:clamp(15px,1.11vw,25px);line-height:1.63;color:#c2d2e1;font-weight:500;margin:.62em auto 0;max-width:30ch;text-wrap:balance}
+.handoff{
+  isolation:isolate;position:relative;overflow:hidden;gap:1.8em;
+  border-radius:1em;border:1px solid #304d62;background:linear-gradient(113deg,#103446,#0e263b 41%,#0c2134);
+  font-size:clamp(14px,1.03vw,23px);padding:1.83em 2.1em 1.83em 11.68em
+}
+.handoff:before{
+  content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:16em;
+  background:radial-gradient(circle,#b5fffa44 .75px,transparent 1px) 0 0 / .85em .85em;
+  mask-image:linear-gradient(90deg,#000,transparent)
+}
+.report-art{position:absolute;width:9.15em;bottom:0;left:1em;color:var(--mint)}
+.handoff-copy{flex:1}
+.handoff h3{font-size:1.32em;letter-spacing:-.022em}
+#process-docs{gap:.5em clamp(16px,1.7vw,44px);flex-wrap:wrap;margin:.67em 0 0}
+#process-docs li{gap:.5em;line-height:1.52;color:#d6e4ee;font-weight:550}
+#process-docs .icon{width:1.22em;height:1.22em;color:var(--mint)}
+#process-example{flex:none;font-size:1em;border-radius:.54em;padding:1em 1.38em;gap:.86em;min-height:3.32em}
+#process-example .icon{width:1.18em;height:1.18em;transition:transform .2s}
+#process-example:hover .icon{transform:translate(.1em,-.1em)}
+@media(max-width:1279px){
+  .handoff{padding-inline:10.1em 1.65em;gap:1.3em}
+  .report-art{width:8.12em;left:.7em}
+  #process-docs{column-gap:1.1em}
+}
+@media(max-width:1160px){
+  .practice-picker button{padding-inline:.95em}
+  .handoff{font-size:14px;padding:1.48em 1.55em 1.48em 9.4em;gap:1em}
+  .report-art{left:.4em;width:7.74em}
+  #process-docs{font-size:13.5px}
+  #process-example{font-size:13px}
+  .journey p{font-size:14.5px;min-height:3lh}
+}
+@media(max-width:1060px){
+  .report-art{display:none}
+  .handoff{padding-left:1.55em}
+  .handoff:before{display:none}
+  #approach-title{font-size:3.3vw}
+  .practice-picker{font-size:13px}
+  .journey h3{font-size:18px}
+  .stage-copy{padding-inline:5%}
+}
+@media(max-width:920px){
+  #approach{--stage-size:clamp(114px,18vw,145px);--track-space:28px}
+  #approach-title{font-size:clamp(30px,3.74vw,34px)}
+  .process-head{align-items:flex-start;flex-direction:column;gap:23px}
+  .practice-picker button{font-size:14px;padding-inline:1.3em}
+  .journey{display:block;text-align:left;margin-block:29px}
+  .journey li{display:grid;grid-template-columns:var(--stage-size) 1fr;align-items:center;min-height:130px}
+  .stage-art{margin:.58em 0}
+  .stage-copy{position:static;margin:0;padding:1.2em 0 1.2em calc(2 * var(--track-space))}
+  .journey li .stage-copy:before{inset:0 auto 0 calc(var(--stage-size) + var(--track-space));width:1px;height:auto;background:linear-gradient(#325b72,#60b6b5,#325b72)}
+  .journey li:first-child .stage-copy:before{background:linear-gradient(transparent,#60b6b5,#325b72)}
+  .journey li:last-child .stage-copy:before{background:linear-gradient(#325b72,#60b6b5,transparent)}
+  .stage-copy:after{left:calc(var(--stage-size) + var(--track-space) + .5px);top:50%}
   .journey h3{font-size:21px}
-  .journey li:nth-child(2):before,.journey li:nth-child(2):after{display:none}
-  .practice-picker button{padding:.95em .95em;font-size:13px}
-  #approach-title{font-size:3.9vw}
-  .handoff-copy{gap:15px}
-}
-@media(max-width:810px){
-  #approach{padding-block:56px}
-  .process-head,.handoff{align-items:center;text-align:center;flex-direction:column}
-  #approach-title{font-size:clamp(29px,5.3vw,38px)}
-  #approach .eyebrow{justify-content:center}
-  #approach .eyebrow:after{content:"";width:26px;height:2px;background:currentColor}
-  .handoff-copy>.icon{display:none}
-  .handoff-copy p{max-width:46ch}
-  .handoff{gap:17px}
-  .journey{margin:34px 0}
+  .journey p{min-height:0;margin:.48em 0 0;max-width:51ch;text-wrap:pretty;font-size:16px}
+  .handoff{padding:1.7em 2em;gap:22px}
+  #process-docs{flex-direction:column;align-items:flex-start;font-size:14px;gap:.54em}
+  #process-example{font-size:14px}
 }
 @media(max-width:640px){
-  #approach{--stage-size:clamp(74px,21vw,102px)}
-  .journey{display:block;text-align:left;margin-block:12px 6px}
-  .journey li{display:grid;grid-template-columns:var(--stage-size) 1fr;column-gap:clamp(12px,3.6vw,19px);padding:24px 0;align-items:start}
-  .journey li+li{border-top:1px solid #263d4a}
-  .journey li:before,.journey li:after{display:none}
-  .stage-art{grid-row:1 / span 2;margin:0;align-self:center}
-  .journey h3{font-size:clamp(17px,4.4vw,21px);justify-content:flex-start}
-  .journey p{margin:7px 0 0;font-size:15px;max-width:none;line-height:1.55}
-  .practice-picker{width:min(100%,374px)}
-  .practice-picker button{padding:13px 0;flex:auto;gap:6px}
-  .handoff{padding:22px 17px}
-  .handoff-copy p{line-height:1.6;margin-top:8px}
+  #approach{--stage-size:clamp(65px,21vw,109px);--track-space:clamp(14px,4.5vw,23px);--marker:10px}
+  .practice-picker{width:min(100%,390px);padding:4px;gap:3px}
+  .practice-picker button{padding-inline:0;flex:auto;gap:.48em;font-size:clamp(13px,3.44vw,14px)}
+  .journey{margin:20px 0 24px}
+  .stage-copy{padding-block:1.05em}
+  .journey h3{font-size:clamp(17px,4.52vw,21px)}
+  .journey p{font-size:15px;line-height:1.54}
+  .handoff{display:block;padding:1.6em}
+  #process-example{width:100%;margin-top:1.45em}
+}
+@media(max-width:480px){
+  #approach-title{font-size:clamp(30px,8.3vw,36px);max-width:10.5em}
+  .stage-copy{padding-block:8px}
+  .journey li{min-height:120px}
+  #approach{padding-block:44px}
 }
 @media(max-width:365px){
-  .practice-picker button .icon{display:none}
-  #approach-title{font-size:26px}
-  .journey li{grid-template-columns:60px 1fr;column-gap:10px}
-  .stage-art{width:68px;margin-left:-5px}
-  .journey h3{font-size:16px}
+  .practice-picker .icon{display:none}
+  #approach-title{font-size:27px}
+  #approach{--track-space:14px;--stage-size:61px}
   .journey p{font-size:14px}
+  .handoff{padding:1.35em}
+}
+@media(forced-colors:active){
+  .practice-picker [aria-pressed=true]{outline:2px solid Highlight}
+  .stage-copy:after{border-color:CanvasText;background:Canvas}
 }
 
 /* Topic-based FAQ */
@@ -609,7 +648,7 @@ header{background:#040d1af5;border-color:#adc8eb29}
     transform:scaleX(0);transform-origin:left;transition:transform .2s;
   }
   .nav>a[aria-current],.drop>button[aria-current]{color:var(--mint)}
-  .nav>a[aria-current]:after,.drop>button[aria-current]:after,.nav>a:hover:after,.drop>button:hover:after{transform:scaleX(1)}
+  .nav>a[aria-current]:after,.drop>button[aria-current]:after{transform:scaleX(1)}
   #catalog{background:#091829;border-color:#28405a;max-height:calc(100dvh - var(--nav-size) - 12px);width:min(56em,100%);padding:1.8em 1.8em 0}
   .drop-link{padding:.74em .54em;line-height:1.4}
   .drop-link .icon{font-size:1.32em}
@@ -775,10 +814,6 @@ main .hero .eyebrow:before{mask-image:none}
 .service-row{transition:background .2s,color .2s}
 .service-row:hover{background:linear-gradient(90deg,#fff,color-mix(in srgb,var(--wash),white 62%),#fff)}
 .service-row:focus-visible,.practice:hover{border-color:var(--rule)}
-#approach{background:radial-gradient(ellipse at 60% -18%,#103351,transparent 72%),#061321}
-#approach .eyebrow{color:var(--mint)}
-#approach .handoff{background:linear-gradient(120deg,#11293f,#0a1d33);border-color:#24445d}
-#approach .practice-picker{background:#04111f;border-color:#345269}
 #reports{background:#f9fbfd}
 #reports .dashboard{border-color:#d5e1ea}
 #reports .hint{display:flex;align-items:flex-start;gap:.6em;line-height:1.5;color:#526572}
@@ -792,7 +827,7 @@ footer span{font-size:.93em}
 footer .wrap a:last-child{display:flex;align-items:center;gap:.48em}
 footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width:1.04em;height:1.04em}
 @media(min-width:981px){
-  .block,#approach,#faq{padding-block:clamp(68px,5.65vw,139px)}
+  .block,#faq{padding-block:clamp(68px,5.65vw,139px)}
   #services .split{margin-bottom:clamp(34px,2.85vw,72px);gap:4%}
   #services .split p{max-width:26em;font-size:clamp(16px,1.16vw,26px);line-height:1.6}
   #services .practice p{font-size:clamp(15px,1.1vw,24px);max-width:55ch}
@@ -804,7 +839,7 @@ footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width
   #services .service-row .icon:first-child{width:1.3em;height:1.3em}
   #services .service-row .icon:last-child{width:1.05em;height:1.05em}
   .practices{gap:clamp(24px,2.1vw,50px)}
-  #services-title,#approach-title,#reports-title{font-size:clamp(34px,3.26vw,80px);letter-spacing:-.045em;font-weight:720;line-height:1.15;margin-top:.34em}
+  #services-title,#reports-title{font-size:clamp(34px,3.26vw,80px);letter-spacing:-.045em;font-weight:720;line-height:1.15;margin-top:.34em}
   #reports-title{font-size:clamp(35px,3.41vw,86px)}
   .report-layout p{font-size:clamp(17px,1.22vw,28px);line-height:1.72;margin-top:1.35em}
   footer .wrap{font-size:clamp(14px,1.03vw,22px)}
@@ -826,14 +861,6 @@ footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width
   #reports[data-report=grc] #legend li{padding:.4em 0 .73em;margin-bottom:.46em}
   #reports[data-report=grc] #legend li:after{height:.39em}
 }
-@media(min-width:2100px){
-  #approach{--stage-size:min(9.4vw,235px)}
-  #approach .eyebrow{font-size:min(.85vw,21px)}
-  .journey h3{font-size:min(1.42vw,35px)}
-  .journey p{font-size:min(1vw,25px)}
-  .handoff-copy p,.handoff .btn{font-size:min(1vw,24px)}
-  .practice-picker button{font-size:min(.98vw,24px)}
-}
 @media(max-width:980px){
   .practice .orbit{width:51%}
   #services-title,#reports-title{font-size:clamp(32px,4.2vw,39px);letter-spacing:-.044em}
@@ -843,7 +870,7 @@ footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width
   footer .wrap{row-gap:20px}
 }
 @media(max-width:600px){
-  .block,#approach{padding-block:51px}
+  .block{padding-block:51px}
   footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px 13px}
   footer .brand,footer .wrap span{grid-column:1/-1}
   footer .wrap span{padding-top:19px;border-top:1px solid var(--line);grid-row:4}
@@ -1155,6 +1182,103 @@ footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width
       <path d="M-17-3 -4 11 19-15" fill="none" stroke="#edfffd" stroke-linecap="round" stroke-width="8"/>
     </g>
   </symbol>
+  <symbol id="paCheck" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9.5" stroke-width="1.65" fill="currentColor" fill-opacity=".07"/>
+    <path d="m7.8 12 2.8 2.8 5.7-6" stroke-width="2"/>
+  </symbol>
+  <linearGradient id="pa-paper" x1=".2" x2=".9" y2="1">
+    <stop stop-color="#d8fff6"/><stop offset=".6" stop-color="#a1dbea"/><stop offset="1" stop-color="#4b9cac"/>
+  </linearGradient>
+  <linearGradient id="pa-cobalt" x2=".88" y2=".6">
+    <stop stop-color="#98e7ff"/><stop offset=".45" stop-color="#4b92bb"/><stop offset=".48" stop-color="#226e9b"/><stop offset="1" stop-color="#123956"/>
+  </linearGradient>
+  <symbol id="pa-report" viewBox="0 0 156 116">
+    <g transform="translate(28 23) rotate(-12 46 78)">
+      <rect x="-1" width="89" height="123" rx="6" fill="#155260" stroke="#3aa59e"/>
+      <rect x="4" y="4" width="79" height="115" rx="3" stroke="#3f8d9a" fill="#1b495d"/>
+    </g>
+    <g transform="translate(47 12) rotate(10 46 78)">
+      <rect x="2" y="-2" width="91" height="125" rx="6" fill="url(#pa-paper)" stroke="#8ad3d6" stroke-width=".8"/>
+      <rect width="89" height="126" rx="5" fill="url(#pa-surface)" stroke="#7db7c3"/>
+      <rect x="4" y="4" width="81" height="118" rx="3" fill="#09263a" stroke="#28707e"/>
+      <use href="#mark" x="13" y="14" width="16" height="16"/>
+      <path d="M14 40H66M14 49H48" stroke="url(#pa-paper)" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M14 60H75M14 66H60" stroke="#5f95ad" stroke-width="2.5" stroke-linecap="round"/>
+      <g fill="url(#pa-pane)"><rect x="13" y="87" width="9" height="11" rx="1"/><rect x="26" y="80" width="9" height="18" rx="1"/><rect x="39" y="75" width="9" height="23" rx="1"/></g>
+      <path d="M11 101H78" stroke="#4f7984"/>
+    </g>
+    <g transform="translate(118 89)" stroke-linejoin="round">
+      <path d="M0-22Q7-16 18-15V0Q18 11 0 22Q-18 11-18 0V-15Q-7-16 0-22Z" fill="url(#pa-glass)" stroke="#a7faff" stroke-width="1.6"/>
+      <path d="m-7 0 5 5L8-6" stroke="#eff" stroke-width="3.3" stroke-linecap="round" fill="none"/>
+    </g>
+  </symbol>
+  <!-- Governance and policy -->
+  <symbol id="pa-policy" viewBox="0 0 200 168">
+    <use href="#pa-foundation"/>
+    <g stroke-linejoin="round" stroke-width="1.6" transform="translate(0 -3)">
+      <path d="M51 91 139 91 156 100 66 119 44 108Z" fill="url(#pa-steel)" stroke="#66b7c1"/>
+      <g transform="translate(61 0) skewY(-11)">
+        <path d="M0 65V112L-14 105V58Z" fill="#0c4359" stroke="#6dacc3"/>
+        <path d="M0 64H84V113H0Z" fill="#102940" stroke="#4196af"/>
+        <path d="M0 68H84V110H0Z" fill="url(#pa-surface)"/>
+        <g fill="url(#pa-silver)" stroke="#c2fbf6" stroke-width="1.2">
+          <rect x="4" y="70" width="8" height="39" rx="1.5"/><rect x="26" y="70" width="8" height="39" rx="1.5"/>
+          <rect x="49" y="70" width="8" height="39" rx="1.5"/><rect x="71" y="70" width="8" height="39" rx="1.5"/>
+        </g>
+        <path d="M-6 65-20 56 24 31 39 36Z" fill="url(#pa-cobalt)" stroke="#98eef4"/>
+        <path d="M-6 63 39 36 90 63V69H-6Z" fill="url(#pa-glass)" stroke="url(#pa-highlight)" stroke-width="2.4"/>
+        <circle cx="40" cy="54" r="5" fill="url(#pa-silver)" stroke="#d7fff7"/>
+        <path d="M0 111H84V117H0Z" fill="url(#pa-pane)" stroke="#5fdbc8"/>
+        <path d="M-5 117H89V124H-5Z" fill="url(#pa-surface)" stroke="url(#pa-silver)"/>
+      </g>
+    </g>
+  </symbol>
+  <!-- Control evidence -->
+  <symbol id="pa-review" viewBox="0 0 200 168">
+    <use href="#pa-foundation"/>
+    <g transform="translate(96 67) skewY(-10)" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="-33" y="-47" width="75" height="93" rx="6" fill="url(#pa-steel)" stroke="#86bed0" stroke-width="1.4"/>
+      <rect x="-40" y="-43" width="75" height="93" rx="6" fill="url(#pa-surface)" stroke="url(#pa-silver)" stroke-width="2.3"/>
+      <rect x="-34" y="-37" width="63" height="81" rx="3" fill="#0d394b" stroke="#3599bf"/>
+      <path d="M-18-33V-43Q-18-48-12-48H-9A7 7 0 0 1 5-48H9Q14-48 14-43V-33Z" fill="url(#pa-pane)" stroke="#b5fff7" stroke-width="1.6"/>
+      <path d="M-7-41H3" stroke="#b8fff5" stroke-width="3"/>
+      <path d="M-7-16H18M-7 3H18M-7 23H12" stroke="url(#pa-silver)" stroke-width="3.6"/>
+      <path d="m-26-17 4 4 8-9m-12 24 4 4 8-9m-12 25 4 4 8-9" stroke="#78fbe1" stroke-width="3.7"/>
+      <path d="M-25 34H12" stroke="#47899a" stroke-width="2"/>
+    </g>
+  </symbol>
+  <!-- Action planning -->
+  <symbol id="pa-plan" viewBox="0 0 200 168">
+    <use href="#pa-foundation"/>
+    <g transform="translate(98 68) skewY(12)" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-39" y="-45" width="92" height="80" rx="7" fill="url(#pa-steel)" stroke="#80b7cc" stroke-width="1.7"/>
+      <rect x="-47" y="-39" width="92" height="80" rx="7" fill="url(#pa-surface)" stroke="url(#pa-silver)" stroke-width="2"/>
+      <path d="M-47-19V-32Q-47-39-40-39H38Q45-39 45-32V-19Z" fill="url(#pa-glass)" stroke="#a5fcf2" stroke-width="1.7"/>
+      <path d="M-25-46V-31M-2-46V-31M21-46V-31" stroke="#0b344b" stroke-width="8"/>
+      <path d="M-25-46V-31M-2-46V-31M21-46V-31" stroke="url(#pa-silver)" stroke-width="4.4"/>
+      <path d="M-30-5H-9M-18 9H14M-6 23H27" stroke="#13354e" stroke-width="9"/>
+      <path d="M-30-5H-9" stroke="#b7e4f9" stroke-width="6"/>
+      <path d="M-18 9H14" stroke="#68c0e3" stroke-width="6"/>
+      <path d="M-6 23H27" stroke="#65f8d7" stroke-width="6"/>
+    </g>
+  </symbol>
+  <!-- Readiness review -->
+  <symbol id="pa-audit" viewBox="0 0 200 168">
+    <use href="#pa-foundation"/>
+    <g transform="translate(95 65) skewY(-11)" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="-36" y="-48" width="77" height="93" rx="6" fill="url(#pa-cobalt)" stroke="#92c4cc"/>
+      <rect x="-43" y="-44" width="77" height="93" rx="6" fill="url(#pa-surface)" stroke="url(#pa-silver)" stroke-width="2.4"/>
+      <rect x="-36" y="-37" width="63" height="79" rx="2" fill="#0d3647" stroke="#4599a9"/>
+      <path d="M-25-21H13M-25-10H-2" stroke="url(#pa-silver)" stroke-width="4.5"/>
+      <path d="M-25 5H19M-25 15H-10M-25 25H-16" stroke="#76cfc8" stroke-width="2.5"/>
+    </g>
+    <g transform="translate(126 81)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-16 13-22 40-8 34-1 42 4 16M14 10 24 35 12 32 5 39 1 18" stroke="#83ddea" stroke-width="1.4" fill="url(#pa-cobalt)"/>
+      <circle r="23" fill="url(#pa-glass)" stroke="url(#pa-highlight)" stroke-width="4"/>
+      <circle r="18" stroke="#acfff8"/>
+      <path d="M-10 0-3 7 10-8" fill="none" stroke="white" stroke-width="4.2"/>
+    </g>
+  </symbol>
 </defs>
 </svg>
 <header>
@@ -1261,44 +1385,55 @@ footer .wrap a:last-child .icon{transform:rotate(-90deg);color:var(--mint);width
       <div class="process-head">
         <div>
           <div class="eyebrow">Our approach</div>
-          <h2 id="approach-title">How we work with you</h2>
+          <h2 id="approach-title" data-grc="How we review your controls">How we test your systems</h2>
         </div>
         <div class="practice-picker" role="group" aria-label="Choose an engagement type">
           <button data-process="vapt" aria-pressed="true" aria-controls="engagement"><svg class="icon" aria-hidden="true"><use href="#target"/></svg> Security testing</button>
           <button data-process="grc" aria-pressed="false" aria-controls="engagement"><svg class="icon" aria-hidden="true"><use href="#govern"/></svg> GRC advisory</button>
         </div>
       </div>
-
       <div id="engagement">
-        <ol class="journey" role="list">
+        <ul class="journey" role="list">
           <li>
-            <svg class="stage-art" aria-hidden="true" viewBox="0 0 200 168"><use href="#pa-scope"/></svg>
-            <h3><span aria-hidden="true">01</span> <b>Define the scope</b></h3>
-            <p>We agree on which systems to test, when testing can run and what to exclude.</p>
+            <svg class="stage-art" aria-hidden="true" viewBox="0 0 200 168"><use href="#pa-scope" data-grc="#pa-policy"/></svg>
+            <div class="stage-copy">
+              <h3 data-grc="Set requirements">Define the scope</h3>
+              <p data-grc="We identify which standards apply and who owns each control.">We agree on what to test, what to exclude and when.</p>
+            </div>
           </li>
           <li>
-            <svg class="stage-art" aria-hidden="true" viewBox="0 0 200 168"><use href="#pa-assess"/></svg>
-            <h3><span aria-hidden="true">02</span> <b>Validate findings</b></h3>
-            <p>Our testers verify each weakness and identify the data or operations at risk.</p>
+            <svg class="stage-art" aria-hidden="true" viewBox="0 0 200 168"><use href="#pa-assess" data-grc="#pa-review"/></svg>
+            <div class="stage-copy">
+              <h3 data-grc="Review evidence">Test and validate</h3>
+              <p data-grc="We check how your team applies each policy in practice.">We confirm which data or services each flaw affects.</p>
+            </div>
           </li>
           <li>
-            <svg class="stage-art" aria-hidden="true" viewBox="0 0 200 168"><use href="#pa-prioritize"/></svg>
-            <h3><span aria-hidden="true">03</span> <b>Prioritize fixes</b></h3>
-            <p>We rank findings by business impact and recommend a fix for each issue.</p>
+            <svg class="stage-art" aria-hidden="true" viewBox="0 0 200 168"><use href="#pa-prioritize" data-grc="#pa-plan"/></svg>
+            <div class="stage-copy">
+              <h3 data-grc="Plan improvements">Prioritize fixes</h3>
+              <p data-grc="We rank gaps by risk and agree on owners and deadlines.">We rank issues by business impact and recommend fixes.</p>
+            </div>
           </li>
           <li>
-            <svg class="stage-art" aria-hidden="true" viewBox="0 0 200 168"><use href="#pa-verify"/></svg>
-            <h3><span aria-hidden="true">04</span> <b>Verify the changes</b></h3>
-            <p>We retest each fix and document which issues are resolved and which remain open.</p>
+            <svg class="stage-art" aria-hidden="true" viewBox="0 0 200 168"><use href="#pa-verify" data-grc="#pa-audit"/></svg>
+            <div class="stage-copy">
+              <h3 data-grc="Check readiness">Retest and confirm</h3>
+              <p data-grc="We review the new evidence and flag gaps before your audit.">We retest each fix and document any remaining risks.</p>
+            </div>
           </li>
-        </ol>
+        </ul>
         <div class="handoff">
+          <svg class="report-art" viewBox="0 0 156 116" aria-hidden="true"><use href="#pa-report"/></svg>
           <div class="handoff-copy">
-            <svg class="icon" aria-hidden="true"><use href="#report"/></svg>
-            <div><h3>What you receive</h3>
-            <p id="process-docs" aria-live="polite">An executive summary, a technical report with recommended fixes and the results of retesting.</p></div>
+            <h3>What you receive</h3>
+            <ul id="process-docs" role="list" aria-live="polite" aria-atomic="true">
+              <li><svg class="icon" aria-hidden="true"><use href="#paCheck"/></svg><span data-grc="Control gap assessment">Executive summary</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#paCheck"/></svg><span data-grc="Action plan with owners">Findings and fixes</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#paCheck"/></svg><span data-grc="Evidence checklist">Retest results</span></li>
+            </ul>
           </div>
-          <button class="btn line" aria-haspopup="dialog" id="process-example"><span>View sample report</span> <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button>
+          <button class="btn" aria-haspopup="dialog" id="process-example"><span>View sample report</span> <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button>
         </div>
       </div>
     </div>
@@ -2132,32 +2267,23 @@ function showReport(mode){
   $('#evidence').replaceChildren(...report.evidence.flatMap(([label,value])=>[textElement('dt',label),textElement('dd',value)]));
 }
 document.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>selectProcess(button.dataset.mode));
-// Keep both practices in the same process overview.
-const stages = [...document.querySelectorAll('.journey li')];
-const testingSteps = stages.map(stage=>[stage.querySelector('b').textContent,stage.querySelector('p').textContent]);
-const testingDocs = $('#process-docs').textContent;
-const grcSteps = [
-  ['Set requirements','We confirm which standards apply, what to review and who owns each control.'],
-  ['Review controls','We review records and interview staff to see how controls work in practice.'],
-  ['Plan improvements','We rank gaps by risk and agree on owners and deadlines for each action.'],
-  ['Confirm progress','We review the updated evidence and flag any remaining gaps before your audit.']
-];
-const practiceButtons = [...document.querySelectorAll('[data-process]')];
+// Keep the illustrated process, deliverables and sample report in sync.
+const practiceButtons=[...document.querySelectorAll('[data-process]')];
+const practiceContent=[...document.querySelectorAll('#approach [data-grc]')].map(el=>({
+  el, vapt:el.getAttribute('href') || el.textContent, grc:el.dataset.grc
+}));
 function selectProcess(key){
   showReport(key);
-  $('#process-example span').textContent=key==='vapt'?'View testing report':'View GRC report';
-  practiceButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.process===key)));
-  const content = key==='grc' ? grcSteps : testingSteps;
-  stages.forEach((stage,i)=>{
-    stage.querySelector('b').textContent=content[i][0];
-    stage.querySelector('p').textContent=content[i][1];
-  });
-  $('#process-docs').textContent=key==='grc'
-    ? 'A control gap assessment, an action plan with owners and a checklist of audit evidence.'
-    : testingDocs;
+  if($('#approach').dataset.practice===key)return;
+  $('#approach').dataset.practice=key;
+  practiceButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.process===key)));
+  for(const item of practiceContent){
+    if(item.el.hasAttribute('href'))item.el.setAttribute('href',item[key]);
+    else item.el.textContent=item[key];
+  }
   $('#process-example').setAttribute('aria-label','View sample report for '+(key==='grc'?'GRC advisory':'security testing'));
 }
-practiceButtons.forEach(b=>b.onclick=()=>selectProcess(b.dataset.process));
+practiceButtons.forEach(button=>button.onclick=()=>selectProcess(button.dataset.process));
 selectProcess(new URLSearchParams(location.search).get('report')==='grc' ? 'grc' : 'vapt');
 $('#process-example').onclick=()=>launch(sample);
 
